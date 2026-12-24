@@ -1,6 +1,6 @@
 # ScholarLens
 
-本地多模态科研助手，支持论文检索、分类归档和中文以文搜图。
+本地多模态科研助手，支持论文与图表检索、分类归档和中文以文搜图。
 
 ## 项目要求与进度
 
@@ -11,9 +11,10 @@
 | 论文建库与检索 | 已实现 `index_papers`、`search_paper` |
 | 单篇与批量分类 | 已实现 `add_paper`、`organize_papers` |
 | 图片建库与以文搜图 | 已实现 `index_images`、`search_image` |
+| 论文图表检索 | 已实现 `index_figures`、`search_figure` |
 | 演示与提交 | [运行截图](#运行截图)已收录，最终提交 GitHub 仓库链接 |
 
-课程提供 50 篇论文和 COCO128 的 128 张图片用于测试。当前使用 3 篇论文和 128 张图片验证流程。
+课程提供 50 篇论文和 COCO128 的 128 张图片用于测试。评测方法和结果见[评测说明](evaluation/README.md)。
 
 ## 目录结构
 
@@ -22,6 +23,7 @@
 - `scholarlens/search.py` 构建索引、搜索片段并更新文件路径。
 - `scholarlens/archive.py` 分类并移动论文。
 - `scholarlens/images.py` 编码图片并执行图文检索。
+- `scholarlens/figures.py` 定位论文图表并融合图注和图像特征。
 - `scholarlens/storage.py` 保存和读取本地索引。
 - `scholarlens/web.py` 和 `scholarlens/static/` 提供本地网页服务和界面。
 - `data/` 和 `.scholarlens/` 分别存放本地数据和索引，均由 Git 忽略。
@@ -63,6 +65,16 @@ python main.py search_paper "Transformer" --files-only
 
 PyMuPDF 按页提取文本，搜索结果显示每篇论文中最匹配的片段和 PDF 页码。
 
+## 论文图表检索
+
+```powershell
+python main.py index_figures data/papers
+python main.py search_figure "Transformer 模型架构图" --top-k 3
+python main.py search_figure "GLUE 测试集结果表格"
+```
+
+图表单独建库，网页「论文图表」可预览裁剪区域并跳转到来源页。当前通过图注和表注定位，复杂排版可能漏检或裁剪不完整。
+
 ## 分类归档
 
 下列命令分别演示单篇和批量归档。使用 `--dry-run` 预览路径，去掉该参数后执行移动。
@@ -97,6 +109,12 @@ python main.py search_image "一只狗" --files-only
 搜索自注意力架构，首条结果定位到 Transformer 论文第 2 页。
 
 ![论文检索结果](docs/screenshots/papers.png)
+
+### 论文图表
+
+搜索 Transformer 架构图，首条结果显示第 3 页的 Figure 1。
+
+![论文图表检索结果](docs/screenshots/figures.png)
 
 ### 以文搜图
 

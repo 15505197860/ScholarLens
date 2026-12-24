@@ -73,10 +73,13 @@ def find_images(query, top_k):
     if not INDEX.exists():
         raise ValueError("请先运行 index_images 建库")
     paths, vectors = load_index(INDEX)
+    scores = vectors @ text_vector(query)
+    for i in np.argsort(-scores)[:top_k]:
+        yield paths[i], float(scores[i])
+
+
+def text_vector(query):
     model, processor = load_model()
     inputs = processor(text=[query], return_tensors="pt", truncation=True,
                        max_length=model.config.text_config.max_position_embeddings)
-    query_vector = encode(model, inputs, model.get_text_features)[0]
-    scores = vectors @ query_vector
-    for i in np.argsort(-scores)[:top_k]:
-        yield paths[i], float(scores[i])
+    return encode(model, inputs, model.get_text_features)[0]

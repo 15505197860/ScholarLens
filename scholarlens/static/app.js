@@ -4,9 +4,11 @@ const views = {
     examples: ["哪篇论文提出了自注意力架构？", "图像识别中的残差网络", "BERT 预训练"] },
   images: { title: "以文搜图", directory: "data/coco128/images/train2017", placeholder: "用一句话描述你想找的画面",
     examples: ["棒球场上的球员", "一只狗", "街道上的公交车"] },
+  figures: { title: "论文图表检索", directory: "data/papers", placeholder: "输入图表内容、模型名或实验指标",
+    examples: ["Transformer 模型架构图", "GLUE 测试集结果表格", "残差网络结构"] },
   archive: { title: "分类归档" }
 };
-let library = { papers: [], images: [] };
+let library = { papers: [], images: [], figures: [] };
 let view = "papers";
 let busy = false;
 const results = $("results");
@@ -58,6 +60,7 @@ async function run(message, task) {
 function showLibrary(data) {
   library = data;
   $("paperCount").textContent = data.papers.length;
+  $("figureCount").textContent = data.figures.length;
   $("imageCount").textContent = data.images.length;
 }
 
@@ -82,11 +85,12 @@ function explain(item, question) {
 
 function card(item, question) {
   const name = filename(item.path);
-  const url = "/api/file/" + view + "/" + library[view].indexOf(item.path);
-  const paper = view === "papers";
+  const figure = view === "figures";
+  const url = figure ? "/api/figure/" + item.number : "/api/file/" + view + "/" + library[view].indexOf(item.path);
+  const paper = view !== "images";
   const page = item.page || 1;
   const image = new Image();
-  image.src = paper ? url + "?page=" + page : url;
+  image.src = view === "papers" ? url + "?page=" + page : url;
   image.alt = name;
   image.loading = "lazy";
   const open = button("", () => showPreview(name, image.cloneNode()), "photo");
@@ -105,13 +109,13 @@ function card(item, question) {
   const body = element("div", "");
   const actions = element("div", "", "actions");
   const link = element("a", "打开 PDF · 第 " + page + " 页 ↗");
-  link.href = url + "#page=" + page;
+  link.href = url + (figure ? "?pdf=true" : "") + "#page=" + page;
   link.target = "_blank";
   link.rel = "noopener";
   actions.append(link);
-  if (item.text) {
+  if (item.text && !figure) {
     actions.append(button("AI 解读", () => explain(item, question)));
-  } else {
+  } else if (!figure) {
     actions.append(button("单篇归档", () => {
       switchView("archive");
       $("mode").value = "single";
@@ -144,8 +148,9 @@ function switchView(next) {
     $("search").requestSubmit();
   })));
   const files = library[view];
-  status(files.length ? "已入库 · " + files.length + (view === "papers" ? " 篇论文" : " 张图片") : "请先导入目录建立索引");
-  results.replaceChildren(...files.map(path => card({ path })));
+  const unit = { papers: "篇论文", images: "张图片", figures: "个图表" };
+  status(files.length ? "已入库 · " + files.length + " " + unit[view] : "请先导入目录建立索引");
+  results.replaceChildren(...files.map(item => card(view === "figures" ? item : { path: item })));
 }
 
 document.querySelectorAll("nav button").forEach(node => node.onclick = () => switchView(node.dataset.view));
@@ -162,7 +167,7 @@ $("search").onsubmit = event => {
 
 $("import").onclick = () => {
   $("directory").value = views[view].directory;
-  $("importTitle").textContent = view === "papers" ? "导入论文库" : "导入图片库";
+  $("importTitle").textContent = "导入" + { papers: "论文库", images: "图片库", figures: "论文图表" }[view];
   $("importBox").showModal();
 };
 $("cancel").onclick = () => $("importBox").close();

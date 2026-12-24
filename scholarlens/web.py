@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import images, search
+from . import figures, images, search
 from .archive import move_papers, plan_archive
 from .storage import INDEX_DIR, load_index
 
@@ -58,8 +58,28 @@ def paths(kind):
 
 @app.get("/api/library")
 def library():
+    records = load_index(figures.INDEX)[0] if figures.INDEX.exists() else []
     return {"papers": paths("papers"), "images": paths("images"),
+            "figures": [figure_result(i, row) for i, row in enumerate(records)],
             "cloud": bool(os.getenv("OKAI_API_KEY"))}
+
+
+def figure_result(number, row):
+    path, page, caption, _ = row
+    return {"number": number, "path": path, "page": page, "text": caption}
+
+
+@app.get("/api/figure/{number}")
+def figure(number: int, pdf: bool = False):
+    records, _ = load_index(figures.INDEX)
+    if not 0 <= number < len(records):
+        raise HTTPException(404)
+    path, page, _, box = records[number]
+    if pdf:
+        return FileResponse(path, media_type="application/pdf")
+    with pymupdf.open(path) as doc:
+        image = doc[page - 1].get_pixmap(clip=box, matrix=pymupdf.Matrix(1.5, 1.5))
+        return Response(image.tobytes("png"), media_type="image/png")
 
 
 @app.get("/api/file/{kind}/{number}")
@@ -96,6 +116,9 @@ def find(kind: str, query: Query):
         if kind == "images":
             return [{"path": path, "score": score}
                     for path, score in images.find_images(query.text, query.count)]
+        if kind == "figures":
+            return [{**figure_result(number, row), "score": score}
+                    for number, row, score in figures.find_figures(query.text, query.count)]
         raise HTTPException(404)
 
 
@@ -110,6 +133,8 @@ def index(kind: str, source: Source):
             search.index_papers(ROOT / source.path)
         elif kind == "images":
             images.index_images(ROOT / source.path)
+        elif kind == "figures":
+            figures.index_figures(ROOT / source.path)
         else:
             raise HTTPException(404)
         plans.clear()

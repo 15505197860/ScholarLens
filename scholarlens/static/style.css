@@ -59,6 +59,8 @@ article { overflow: hidden; }
 .paper { display: flex; gap: 24px; padding: 22px 24px; }
 .paper > button { width: 112px; flex-shrink: 0; align-self: flex-start; padding: 0; }
 .paper img { width: 100%; border: 1px solid var(--line); border-radius: 5px; }
+.figures .paper > button { width: min(30%, 240px); }
+.figures .paper img { max-height: 230px; object-fit: contain; }
 .paper div { min-width: 0; flex: 1; }
 .paper .meta { padding: 0; }
 .paper p { line-height: 1.65; color: #465653; margin: 12px 0; font-size: 14px; overflow-wrap: anywhere; }
@@ -82,7 +84,7 @@ dialog p { line-height: 1.7; color: var(--muted); white-space: pre-wrap; }
 [hidden] { display: none !important; }
 @media (max-width: 780px) {
   .bar { gap: 16px; flex-wrap: wrap; padding-top: 18px; }
-  nav { order: 3; width: 100%; gap: 18px; height: 44px; }
+  nav { order: 3; width: 100%; gap: 10px; height: 44px; }
   main { padding-top: 26px; }
   #archive, #results.images { grid-template-columns: 1fr 1fr; }
   .paper > button { width: 72px; }
@@ -94,6 +96,10 @@ dialog p { line-height: 1.7; color: var(--muted); white-space: pre-wrap; }
 }
 @media (max-width: 520px) {
   #count, .lens, .paper > button { display: none; }
+  nav button { font-size: 13px; }
+  nav small { display: none; }
+  .figures .paper { flex-direction: column; }
+  .figures .paper > button { display: block; width: 100%; }
   #archive, #results.images { grid-template-columns: 1fr; }
   .move { flex-wrap: wrap; }
 }
