@@ -1,13 +1,10 @@
-import json
-import os
-from pathlib import Path
-from tempfile import NamedTemporaryFile
-
 import numpy as np
+
 from .papers import load_model, paper_files, read_paper
+from .storage import INDEX_DIR, load_index, save_index
 
 
-INDEX = Path(__file__).resolve().parents[1] / ".scholarlens" / "papers.npz"
+INDEX = INDEX_DIR / "papers.npz"
 TERMS = {
     "自注意力": "self-attention",
     "多头注意力": "multi-head attention",
@@ -37,35 +34,17 @@ def index_papers(directory):
             if end == len(offsets):
                 break
     vectors = model.encode([chunk[2] for chunk in chunks], normalize_embeddings=True)
-    save_index(chunks, vectors)
+    save_index(INDEX, chunks, vectors)
     print(f"已索引 {len({p[0] for p in pages})} 篇论文，{len(pages)} 页，{len(chunks)} 个片段")
-
-
-def save_index(chunks, vectors):
-    # 先写入临时文件，完成后再替换旧索引。
-    INDEX.parent.mkdir(exist_ok=True)
-    with NamedTemporaryFile(dir=INDEX.parent, delete=False) as temp:
-        temporary = Path(temp.name)
-    try:
-        with temporary.open("wb") as output:
-            np.savez_compressed(output, vectors=vectors, chunks=json.dumps(chunks))
-        os.replace(temporary, INDEX)
-    finally:
-        temporary.unlink(missing_ok=True)
-
-
-def load_index():
-    with np.load(INDEX, allow_pickle=False) as data:
-        return json.loads(data["chunks"].item()), data["vectors"]
 
 
 def update_paths(moved):
     if not moved or not INDEX.exists():
         return
-    chunks, vectors = load_index()
+    chunks, vectors = load_index(INDEX)
     for chunk in chunks:
         chunk[0] = moved.get(chunk[0], chunk[0])
-    save_index(chunks, vectors)
+    save_index(INDEX, chunks, vectors)
 
 
 def search_paper(query, top_k, files_only):
@@ -73,7 +52,7 @@ def search_paper(query, top_k, files_only):
         raise ValueError("请输入查询内容，且 --top-k 必须为正整数")
     if not INDEX.exists():
         raise ValueError("请先运行 index_papers 建库")
-    chunks, vectors = load_index()
+    chunks, vectors = load_index(INDEX)
     model = load_model()
     terms = [english for chinese, english in TERMS.items() if chinese in query]
     expanded = " ".join([query, *terms])
