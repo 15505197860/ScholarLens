@@ -9,6 +9,7 @@ from scholarlens.search import index_papers, search_paper
 def main():
     parser = argparse.ArgumentParser(description="ScholarLens 论文与图片管理")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("web", help="启动本地网页")
     for command in ("index_papers", "index_images"):
         index = commands.add_parser(command)
         index.add_argument("directory", type=Path)
@@ -24,7 +25,11 @@ def main():
         archive.add_argument("--dry-run", action="store_true", help="仅预览归档路径")
     args = parser.parse_args()
     try:
-        if args.command == "index_papers":
+        if args.command == "web":
+            import uvicorn
+
+            uvicorn.run("scholarlens.web:app", host="127.0.0.1", port=8000)
+        elif args.command == "index_papers":
             index_papers(args.directory)
         elif args.command == "search_paper":
             search_paper(args.query, args.top_k, args.files_only)

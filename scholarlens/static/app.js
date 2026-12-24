@@ -1,0 +1,213 @@
+const $ = id => document.getElementById(id);
+const views = {
+  papers: { title: "论文检索", directory: "data/papers", placeholder: "输入研究问题、论文标题或关键词",
+    examples: ["哪篇论文提出了自注意力架构？", "图像识别中的残差网络", "BERT 预训练"] },
+  images: { title: "以文搜图", directory: "data/coco128/images/train2017", placeholder: "用一句话描述你想找的画面",
+    examples: ["棒球场上的球员", "一只狗", "街道上的公交车"] },
+  archive: { title: "分类归档" }
+};
+let library = { papers: [], images: [] };
+let view = "papers";
+let busy = false;
+const results = $("results");
+const preview = $("preview");
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function button(text, action, className) {
+  const node = element("button", text, className);
+  node.type = "button";
+  node.onclick = action;
+  return node;
+}
+
+async function api(url, body) {
+  const response = await fetch("/api/" + url, body ? {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  } : {});
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "请检查输入内容");
+  return data;
+}
+
+function status(text, error = false) {
+  $("status").textContent = text;
+  $("status").classList.toggle("error", error);
+}
+
+async function run(message, task) {
+  if (busy) return;
+  busy = true;
+  status(message);
+  document.querySelectorAll("button").forEach(node => node.disabled = true);
+  try {
+    await task();
+  } catch (error) {
+    status(error.message, true);
+  } finally {
+    busy = false;
+    document.querySelectorAll("button").forEach(node => node.disabled = false);
+  }
+}
+
+function showLibrary(data) {
+  library = data;
+  $("paperCount").textContent = data.papers.length;
+  $("imageCount").textContent = data.images.length;
+}
+
+function filename(path) {
+  return path.split(/[\\/]/).pop();
+}
+
+function showPreview(title, content) {
+  $("document").replaceChildren(element("h2", title), content);
+  preview.showModal();
+}
+
+function explain(item, question) {
+  const answer = element("p", library.cloud ? "正在解读…" : "在项目根目录的 .env 文件中设置 OKAI_API_KEY，重启服务后即可使用。");
+  showPreview("AI 解读 · " + filename(item.path), answer);
+  if (library.cloud) {
+    api("explain", { question, text: item.text })
+      .then(data => answer.textContent = data.answer)
+      .catch(error => answer.textContent = error.message);
+  }
+}
+
+function card(item, question) {
+  const name = filename(item.path);
+  const url = "/api/file/" + view + "/" + library[view].indexOf(item.path);
+  const paper = view === "papers";
+  const page = item.page || 1;
+  const image = new Image();
+  image.src = paper ? url + "?page=" + page : url;
+  image.alt = name;
+  image.loading = "lazy";
+  const open = button("", () => showPreview(name, image.cloneNode()), "photo");
+  open.append(image);
+  const meta = element("div", "", "meta");
+  meta.append(element("strong", name));
+  if (item.score !== undefined) {
+    meta.append(element("span", (paper ? "检索分数 " : "相似度 ") + item.score.toFixed(3), "score"));
+  }
+  const article = element("article", "", paper ? "paper" : "");
+  article.append(open);
+  if (!paper) {
+    article.append(meta);
+    return article;
+  }
+  const body = element("div", "");
+  const actions = element("div", "", "actions");
+  const link = element("a", "打开 PDF · 第 " + page + " 页 ↗");
+  link.href = url + "#page=" + page;
+  link.target = "_blank";
+  link.rel = "noopener";
+  actions.append(link);
+  if (item.text) {
+    actions.append(button("AI 解读", () => explain(item, question)));
+  } else {
+    actions.append(button("单篇归档", () => {
+      switchView("archive");
+      $("mode").value = "single";
+      $("source").value = item.path;
+    }));
+  }
+  body.append(meta, element("p", item.text || item.path), actions);
+  article.append(body);
+  return article;
+}
+
+function switchView(next) {
+  view = next;
+  const config = views[view];
+  const archive = view === "archive";
+  document.querySelectorAll("nav button").forEach(node => node.classList.toggle("active", node.dataset.view === view));
+  $("title").textContent = config.title;
+  $("import").hidden = $("search").hidden = $("examples").hidden = archive;
+  $("archive").hidden = !archive;
+  results.className = view;
+  results.replaceChildren();
+  if (archive) {
+    status("预览后确认移动，重名文件会跳过。");
+    return;
+  }
+  $("query").placeholder = config.placeholder;
+  $("query").value = "";
+  $("examples").replaceChildren(...config.examples.map(text => button(text, () => {
+    $("query").value = text;
+    $("search").requestSubmit();
+  })));
+  const files = library[view];
+  status(files.length ? "已入库 · " + files.length + (view === "papers" ? " 篇论文" : " 张图片") : "请先导入目录建立索引");
+  results.replaceChildren(...files.map(path => card({ path })));
+}
+
+document.querySelectorAll("nav button").forEach(node => node.onclick = () => switchView(node.dataset.view));
+$("search").onsubmit = event => {
+  event.preventDefault();
+  const text = $("query").value.trim();
+  if (!text) return status("请输入搜索内容", true);
+  run("正在检索，首次运行需要加载模型…", async () => {
+    const hits = await api("search/" + view, { text, count: Number($("count").value) });
+    results.replaceChildren(...hits.map(item => card(item, text)));
+    status("搜索结果 · " + hits.length + " 条");
+  });
+};
+
+$("import").onclick = () => {
+  $("directory").value = views[view].directory;
+  $("importTitle").textContent = view === "papers" ? "导入论文库" : "导入图片库";
+  $("importBox").showModal();
+};
+$("cancel").onclick = () => $("importBox").close();
+preview.querySelector(".close").onclick = () => preview.close();
+$("importForm").onsubmit = event => {
+  event.preventDefault();
+  $("importBox").close();
+  run("正在建库，请稍候…", async () => {
+    showLibrary(await api("index/" + view, { path: $("directory").value.trim() }));
+    switchView(view);
+  });
+};
+
+$("mode").onchange = () => {
+  $("source").value = $("mode").value === "single" ? library.papers[0] || "" : "data/papers";
+};
+$("archive").oninput = () => results.replaceChildren();
+$("archive").onsubmit = event => {
+  event.preventDefault();
+  results.replaceChildren();
+  run("正在分析论文主题…", async () => {
+    const plan = await api("preview", {
+      path: $("source").value.trim(), topics: $("topics").value, single: $("mode").value === "single"
+    });
+    status(plan.moves.length ? "归档预览 · " + plan.moves.length + " 篇" : "没有需要移动的论文");
+    for (const item of plan.moves) {
+      const row = element("div", "", "move");
+      const folder = item.target.split(/[\\/]/).at(-2);
+      row.append(element("span", filename(item.source)), element("span", "→"),
+        element("strong", folder + "/" + filename(item.target)));
+      row.title = item.source + " → " + item.target;
+      results.append(row);
+    }
+    if (plan.moves.length) {
+      results.append(button("确认移动", () => run("正在移动…", async () => {
+        showLibrary(await api("move", { path: plan.token }));
+        results.lastElementChild.remove();
+        status("归档完成 · 已移动 " + plan.moves.length + " 篇");
+      }), "primary"));
+    }
+  });
+};
+
+switchView("papers");
+run("正在读取本地索引…", async () => {
+  showLibrary(await api("library"));
+  switchView(view);
+});

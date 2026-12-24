@@ -11,7 +11,7 @@
 | 论文建库与检索 | 已实现 `index_papers`、`search_paper` |
 | 单篇与批量分类 | 已实现 `add_paper`、`organize_papers` |
 | 图片建库与以文搜图 | 已实现 `index_images`、`search_image` |
-| 演示与提交 | 待补充运行截图，最终提交 GitHub 仓库链接 |
+| 演示与提交 | [运行截图](#运行截图)已收录，最终提交 GitHub 仓库链接 |
 
 课程提供 50 篇论文和 COCO128 的 128 张图片用于测试。当前使用 3 篇论文和 128 张图片验证流程。
 
@@ -23,6 +23,7 @@
 - `scholarlens/archive.py` 分类并移动论文。
 - `scholarlens/images.py` 编码图片并执行图文检索。
 - `scholarlens/storage.py` 保存和读取本地索引。
+- `scholarlens/web.py` 和 `scholarlens/static/` 提供本地网页服务和界面。
 - `data/` 和 `.scholarlens/` 分别存放本地数据和索引，均由 Git 忽略。
 
 ## 环境
@@ -33,6 +34,20 @@
 conda activate agent
 python -m pip install -r requirements.txt
 ```
+
+## 本地网页
+
+```powershell
+python main.py web
+```
+
+浏览器打开 [http://127.0.0.1:8000](http://127.0.0.1:8000)。首次使用时，在论文库或图片库点击「导入目录」，填写本机目录路径。已有索引时可直接搜索。点击论文缩略图预览命中页，点击「打开 PDF」查看原文。分类归档先预览，再确认移动。按 Ctrl+C 停止服务。
+
+网页与下方六个命令共用索引和处理逻辑。检索与分类在本地运行。
+
+### 可选的云端解读
+
+在项目根目录的 `.env` 中设置 `OKAI_API_KEY` 并重启服务。点击搜索结果的「AI 解读」时，服务会将问题和选中的论文片段发送到 `okai.la`，由 `gpt-6.2-sol` 生成中文解释。密钥仅由服务端读取，`.env` 已加入 Git 忽略规则。
 
 ## 论文检索
 
@@ -74,3 +89,23 @@ python main.py search_image "一只狗" --files-only
 ```
 
 建库递归扫描图片目录，生成独立的 `.scholarlens/images.npz`。搜索默认返回最匹配的 5 张图片及相似度。图片增删或移动后请重新建库。
+
+## 运行截图
+
+### 论文检索
+
+搜索自注意力架构，首条结果定位到 Transformer 论文第 2 页。
+
+![论文检索结果](docs/screenshots/papers.png)
+
+### 以文搜图
+
+在 COCO128 中搜索「棒球场上的球员」，按相似度显示前六张图片。
+
+![图片检索结果](docs/screenshots/images.png)
+
+### 批量归档
+
+对三篇论文副本执行分类，归档后生成 CV 和 NLP 文件夹。
+
+![归档后的文件路径](docs/screenshots/archive.png)

@@ -58,6 +58,14 @@ def classify(files, topics):
 
 
 def organize(path, topic_list, single, dry_run):
+    plan = plan_archive(path, topic_list, single)
+    if dry_run:
+        print(f"预览 {len(plan)} 篇")
+    else:
+        move_papers(plan)
+
+
+def plan_archive(path, topic_list, single):
     topics = parse_topics(topic_list)
     if single:
         if not path.is_file() or path.is_symlink() or path.suffix.lower() != ".pdf":
@@ -69,27 +77,35 @@ def organize(path, topic_list, single, dry_run):
         root = path.resolve()
 
     # 先固定文件列表，再执行移动，避免重复扫描新建目录。
-    moved = {}
+    plan = {}
     planned = set()
+    for source, topic in classify(files, topics):
+        folder = root / topic
+        target = folder / source.name
+        if source == target:
+            print(f"已归档：{source}")
+            continue
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            raise ValueError(f"无法使用主题目录：{folder}")
+        if target.exists() or target.is_symlink() or target in planned:
+            print(f"目标已存在，跳过：{target}")
+            continue
+        planned.add(target)
+        plan[source] = target
+        print(f"{source} → {target}")
+    return plan
+
+
+def move_papers(plan):
+    moved = {}
     try:
-        for source, topic in classify(files, topics):
-            folder = root / topic
-            target = folder / source.name
-            if source == target:
-                print(f"已归档：{source}")
-                continue
-            if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
-                raise ValueError(f"无法使用主题目录：{folder}")
-            if target.exists() or target.is_symlink() or target in planned:
-                print(f"目标已存在，跳过：{target}")
-                continue
-            planned.add(target)
-            print(f"{source} → {target}")
-            if not dry_run:
-                folder.mkdir(exist_ok=True)
-                source.rename(target)
-                moved[str(source)] = str(target)
+        for source, target in plan.items():
+            if target.parent.is_symlink() or target.exists() or target.is_symlink():
+                raise ValueError(f"目标已变化，请重新预览：{target}")
+            target.parent.mkdir(exist_ok=True)
+            source.rename(target)
+            moved[str(source)] = str(target)
     finally:
         # 即使批量移动中途失败，也同步已移动文件的索引路径。
         update_paths(moved)
-    print(f"预览 {len(planned)} 篇" if dry_run else f"已移动 {len(moved)} 篇")
+    print(f"已移动 {len(moved)} 篇")

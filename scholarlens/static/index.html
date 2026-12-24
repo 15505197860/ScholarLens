@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScholarLens · 本地科研助手</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <strong class="brand"><i></i>ScholarLens</strong>
+      <nav aria-label="功能">
+        <button data-view="papers">论文库 <small id="paperCount"></small></button>
+        <button data-view="images">图片库 <small id="imageCount"></small></button>
+        <button data-view="archive">分类归档</button>
+      </nav>
+      <span class="local">本地运行</span>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <h1 id="title"></h1>
+      <button class="outline" id="import">＋ 导入目录</button>
+    </div>
+    <form id="search">
+      <span class="lens"></span>
+      <input id="query" required maxlength="1000" aria-label="搜索内容">
+      <select id="count" aria-label="结果数量">
+        <option value="6">前 6 条</option>
+        <option value="12">前 12 条</option>
+        <option value="24">前 24 条</option>
+      </select>
+      <button class="primary">搜索</button>
+    </form>
+    <div id="examples"></div>
+    <form id="archive" hidden>
+      <label>归档方式<select id="mode"><option value="batch">批量整理</option><option value="single">单篇论文</option></select></label>
+      <label>本地路径<input id="source" required value="data/papers"></label>
+      <label>主题（用逗号分隔）<input id="topics" required value="CV,NLP,RL"></label>
+      <button class="primary">预览归档</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="results"></section>
+  </main>
+  <dialog id="importBox">
+    <form id="importForm">
+      <h2 id="importTitle"></h2>
+      <label>本机目录<input id="directory" required></label>
+      <p>将递归扫描目录，替换当前库的索引。</p>
+      <div class="actions"><button type="button" class="outline" id="cancel">取消</button><button class="primary">开始建库</button></div>
+    </form>
+  </dialog>
+  <dialog id="preview">
+    <button class="close" aria-label="关闭">×</button>
+    <div id="document"></div>
+  </dialog>
+</body>
+</html>

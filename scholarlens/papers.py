@@ -1,3 +1,4 @@
+from functools import lru_cache
 from pathlib import Path
 
 import pymupdf
@@ -6,10 +7,15 @@ import pymupdf
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
+@lru_cache(maxsize=1)
 def load_model():
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(MODEL)
+    # 已缓存模型时跳过远程版本检查，离线也能直接检索。
+    try:
+        return SentenceTransformer(MODEL, local_files_only=True)
+    except OSError:
+        return SentenceTransformer(MODEL)
 
 
 def paper_files(directory):

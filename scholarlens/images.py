@@ -1,3 +1,4 @@
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,7 @@ MODEL = "OFA-Sys/chinese-clip-vit-base-patch16"
 FORMATS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 
 
+@lru_cache(maxsize=1)
 def load_model():
     import torch
     from transformers import ChineseCLIPModel, ChineseCLIPProcessor
@@ -61,6 +63,11 @@ def index_images(directory):
 
 
 def search_image(query, top_k, files_only):
+    for path, score in find_images(query, top_k):
+        print(path if files_only else f"{score:.3f}  {path}")
+
+
+def find_images(query, top_k):
     if not query.strip() or top_k < 1:
         raise ValueError("请输入查询内容，且 --top-k 必须为正整数")
     if not INDEX.exists():
@@ -72,4 +79,4 @@ def search_image(query, top_k, files_only):
     query_vector = encode(model, inputs, model.get_text_features)[0]
     scores = vectors @ query_vector
     for i in np.argsort(-scores)[:top_k]:
-        print(paths[i] if files_only else f"{scores[i]:.3f}  {paths[i]}")
+        yield paths[i], float(scores[i])

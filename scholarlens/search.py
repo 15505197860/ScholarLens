@@ -48,6 +48,13 @@ def update_paths(moved):
 
 
 def search_paper(query, top_k, files_only):
+    for path, page, snippet, score in find_papers(query, top_k):
+        print(path)
+        if not files_only:
+            print(f"第 {page} 页 | 检索分数 {score:.3f}\n{snippet}\n")
+
+
+def find_papers(query, top_k):
     if not query.strip() or top_k < 1:
         raise ValueError("请输入查询内容，且 --top-k 必须为正整数")
     if not INDEX.exists():
@@ -68,8 +75,6 @@ def search_paper(query, top_k, files_only):
         if path in seen:
             continue
         seen.add(path)
-        print(path)
-        if not files_only:
-            print(f"第 {page} 页 | 检索分数 {scores[i]:.3f}\n{snippet}\n")
+        yield path, page, snippet, float(scores[i])
         if len(seen) == top_k:
             break
