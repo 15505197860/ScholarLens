@@ -50,7 +50,7 @@ Pillow 读取 JPEG、PNG、WebP、BMP 和 TIFF，按 EXIF 校正方向后转换�
 
 [storage.py](../scholarlens/storage.py) 将记录和向量保存在同一个 NumPy 压缩文件中。记录以 JSON 保存，向量矩阵每行对应一条记录。论文记录包含绝对路径、页码和片段，图片记录只保存路径。每次建库完整替换对应索引，先写临时文件再替换旧文件。
 
-在 Python 3.12.13 的 `agent` 环境中测试。三篇论文共 43 页、451 个片段，逐条核对了页码与原文。查询“哪篇论文提出了自注意力架构？”时，Transformer 排在第一位，命中第 2 页的定义。归档测试中 ResNet 归入 CV，BERT 和 Transformer 归入 NLP。首次纯语义分类曾把 ResNet 误分为 RL，加入术语匹配后纠正。
+在 Python 3.12.13 的 `agent` 环境中测试。完整课程数据的查询集、分类标签和评测结果见[评测说明](../evaluation/README.md)。三篇示例论文共 43 页、451 个片段，逐条核对了页码与原文。查询“哪篇论文提出了自注意力架构？”时，Transformer 排在第一位，命中第 2 页的定义。归档测试中 ResNet 归入 CV，BERT 和 Transformer 归入 NLP。首次纯语义分类曾把 ResNet 误分为 RL，加入术语匹配后纠正。
 
 COCO128 的 128 张图片全部建库，向量矩阵为 128 × 512。人工核对以下查询的返回图片，文件名以数字尾号表示。
 
