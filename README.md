@@ -102,6 +102,15 @@ python main.py organize_papers data/papers --topics "CV,NLP,RL"
 
 分类使用标题、摘要、主题描述和区分性短语。支持自定义主题。预览会标记首选和备选主题分差较小的论文，建议确认主题后再移动。见[论文分类对照](evaluation/README.md#论文分类对照)。
 
+### 撤销上一次归档
+
+在网页「分类归档」中点击「撤销上次归档」并确认。最近一批已移动的论文会回到原目录，论文和图表索引中的路径也会恢复。记录保存在本地，服务重启后仍可撤销。原位置有重名文件、归档后的论文已被改动，或原目录不存在时，程序会在移动前提示并停止整个批次。
+
+```powershell
+python main.py undo_archive --dry-run
+python main.py undo_archive
+```
+
 ## 以文搜图
 
 下载并解压 [COCO128](https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip) 到 `data/`，或指定自己的图片目录。

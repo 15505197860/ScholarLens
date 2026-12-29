@@ -9,7 +9,7 @@ from PIL import Image
 
 from . import images, search
 from .papers import load_model, paper_files
-from .storage import INDEX_DIR, load_index, save_index
+from .storage import INDEX_DIR, library_guard, load_index, save_index
 
 
 INDEX = INDEX_DIR / "figures.npz"
@@ -96,6 +96,11 @@ def extract(path):
 
 
 def index_figures(directory):
+    with library_guard():
+        _build_figure_index(directory)
+
+
+def _build_figure_index(directory):
     records, batch, vectors = [], [], []
     model, processor = images.load_model()
     for path in paper_files(directory):

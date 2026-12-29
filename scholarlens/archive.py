@@ -2,9 +2,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
+from .archive_history import archive_paths
 from .classification import Prediction, rank_topics
 from .papers import load_model, paper_files, read_paper
-from .search import update_paths
 
 
 # 常用缩写展开为研究方向，用户自定义主题直接参与匹配。
@@ -107,16 +107,4 @@ def plan_archive(path, topic_list, single):
 
 
 def move_papers(plan):
-    moved = {}
-    try:
-        for move in plan:
-            source, target = move.source, move.target
-            if target.parent.is_symlink() or target.exists() or target.is_symlink():
-                raise ValueError(f"目标已变化，请重新预览：{target}")
-            target.parent.mkdir(exist_ok=True)
-            source.rename(target)
-            moved[str(source)] = str(target)
-    finally:
-        # 即使批量移动中途失败，也同步已移动文件的索引路径。
-        update_paths(moved)
-    print(f"已移动 {len(moved)} 篇")
+    print(f"已移动 {archive_paths(plan)} 篇")

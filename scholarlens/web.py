@@ -17,6 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from . import cloud, figures, images, search
 from .archive import move_papers, plan_archive
+from .archive_history import undo_archive, undo_info
 from .research import research
 from .storage import INDEX_DIR, load_index
 
@@ -62,7 +63,7 @@ def library():
     records = load_index(figures.INDEX)[0] if figures.INDEX.exists() else []
     return {"papers": paths("papers"), "images": paths("images"),
             "figures": [figure_result(i, row) for i, row in enumerate(records)],
-            "cloud": cloud.configured()}
+            "cloud": cloud.configured(), "archive_undo": undo_info()}
 
 
 def figure_result(number, row):
@@ -113,7 +114,7 @@ def find(kind: str, query: Query):
     with lock:
         if kind == "papers":
             return [{"path": path, "page": page, "text": text, "score": score}
-                    for path, page, text, score in search.find_papers(query.text, query.count)]
+                    for path, page, text, score in search.find_papers(query.text, query.count, index=search.INDEX)]
         if kind == "images":
             return [{"path": path, "score": score}
                     for path, score in images.find_images(query.text, query.count)]
@@ -169,6 +170,14 @@ def move(request: Source):
             raise ValueError("预览已失效，请重新生成")
         move_papers(plan)
         return library()
+
+
+@app.post("/api/undo")
+def undo(request: Source):
+    with lock:
+        count = undo_archive(expected_token=request.path)
+        plans.clear()
+        return {"restored": count, "library": library()}
 
 
 class Explanation(BaseModel):

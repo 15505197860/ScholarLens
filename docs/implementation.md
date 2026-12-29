@@ -38,6 +38,12 @@
 
 [archive.py](../scholarlens/archive.py) 批量收集文件清单，再按主题移动。预览只显示计划。目标重名时跳过，已移动文件的索引路径同步更新。新增论文需要重新建库。旧版分类保留供评测复现。
 
+### 撤销归档
+
+[archive_history.py](../scholarlens/archive_history.py) 在移动前写入 `.scholarlens/archive-undo.json`，保存批次编号、源路径、归档路径和文件身份信息。网页和命令行共用这份记录。归档、撤销和论文或图表建库使用同一把文件锁，避免两个入口同时修改索引。
+
+撤销先校验整批文件及路径，再把论文移回原目录。原位置有冲突、目录指向已变化、或归档文件的设备、文件编号、大小与修改时间不再匹配时，会停止操作。移动中途出错或索引更新失败时，重试根据文件实际位置补齐同步。两份索引更新后才会清理已恢复的记录。
+
 ## 图片建库与检索
 
 [images.py](../scholarlens/images.py) 使用 [Chinese-CLIP ViT-B/16](https://huggingface.co/OFA-Sys/chinese-clip-vit-base-patch16)。模型优先从 `data/models/chinese-clip-vit-base-patch16/` 读取，目录需包含 `config.json`、`preprocessor_config.json`、`vocab.txt` 和 `pytorch_model.bin`。也可通过 Hugging Face 自动加载。可用 CUDA 时使用 GPU，否则使用 CPU。

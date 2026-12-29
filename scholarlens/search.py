@@ -7,7 +7,7 @@ import pymupdf
 
 from .lexical import bm25_scores, build_bm25, paper_ranking, reciprocal_rank_fusion
 from .papers import load_model, paper_files, read_paper
-from .storage import INDEX_DIR, load_index, save_index
+from .storage import INDEX_DIR, library_guard, load_index, save_index
 
 
 INDEX = INDEX_DIR / "papers.npz"
@@ -24,7 +24,8 @@ TERMS = {
 
 
 def index_papers(directory, index=INDEX):
-    index_files(paper_files(directory), index)
+    with library_guard():
+        index_files(paper_files(directory), index)
 
 
 def index_files(files, index):
@@ -58,9 +59,13 @@ def update_paths(moved):
         if not index.exists():
             continue
         chunks, vectors = load_index(index)
+        changed = False
         for chunk in chunks:
-            chunk[0] = moved.get(chunk[0], chunk[0])
-        save_index(index, chunks, vectors)
+            if chunk[0] in moved:
+                chunk[0] = moved[chunk[0]]
+                changed = True
+        if changed:
+            save_index(index, chunks, vectors)
 
 
 def search_paper(query, top_k, files_only, method=DEFAULT_METHOD):

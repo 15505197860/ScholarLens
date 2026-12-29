@@ -61,6 +61,7 @@ async function run(message, task) {
 
 function showLibrary(data) {
   library = data;
+  $("undoArchive").hidden = view !== "archive" || !library.archive_undo;
   $("paperCount").textContent = data.papers.length;
   $("figureCount").textContent = data.figures.length;
   $("imageCount").textContent = data.images.length;
@@ -174,6 +175,7 @@ function switchView(next) {
   $("count").hidden = research;
   $("submitSearch").textContent = research ? "生成回答" : "搜索";
   $("archive").hidden = !archive;
+  $("undoArchive").hidden = !archive || !library.archive_undo;
   results.className = view;
   results.replaceChildren();
   if (archive) {
@@ -239,6 +241,16 @@ $("mode").onchange = () => {
   $("source").value = $("mode").value === "single" ? library.papers[0] || "" : "data/papers";
 };
 $("archive").oninput = () => results.replaceChildren();
+$("undoArchive").onclick = () => {
+  const previous = library.archive_undo;
+  if (!previous || !window.confirm("将上次归档的 " + previous.count + " 篇论文移回原目录？")) return;
+  run("正在撤销归档…", async () => {
+    const result = await api("undo", { path: previous.token });
+    showLibrary(result.library);
+    results.replaceChildren();
+    status("已撤销归档 · 恢复 " + result.restored + " 篇论文");
+  });
+};
 $("archive").onsubmit = event => {
   event.preventDefault();
   results.replaceChildren();

@@ -2,6 +2,7 @@ import argparse
 from pathlib import Path
 
 from scholarlens.archive import organize
+from scholarlens.archive_history import undo_archive
 from scholarlens.figures import index_figures, search_figure
 from scholarlens.images import index_images, search_image
 from scholarlens.search import DEFAULT_METHOD, METHODS, index_papers, search_paper
@@ -30,6 +31,8 @@ def main():
         archive.add_argument("path", type=Path)
         archive.add_argument("--topics", required=True)
         archive.add_argument("--dry-run", action="store_true", help="仅预览归档路径")
+    undo = commands.add_parser("undo_archive", help="撤销最近一次论文归档")
+    undo.add_argument("--dry-run", action="store_true", help="仅预览要恢复的路径")
     args = parser.parse_args()
     try:
         if args.command == "web":
@@ -48,6 +51,9 @@ def main():
             index_figures(args.directory)
         elif args.command == "search_figure":
             search_figure(args.query, args.top_k)
+        elif args.command == "undo_archive":
+            count = undo_archive(dry_run=args.dry_run)
+            print(f"预览恢复 {count} 篇" if args.dry_run else f"已恢复 {count} 篇")
         else:
             organize(args.path, args.topics, args.command == "add_paper", args.dry_run)
     except (OSError, ValueError) as error:

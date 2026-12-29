@@ -3,9 +3,16 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import numpy as np
+from filelock import FileLock
 
 
 INDEX_DIR = Path(__file__).resolve().parents[1] / ".scholarlens"
+
+
+def library_guard():
+    # 防止命令行和网页同时归档、撤销或重建引用 PDF 路径的索引。
+    INDEX_DIR.mkdir(exist_ok=True)
+    return FileLock(INDEX_DIR / "paper-library.lock", timeout=30)
 
 
 def save_index(path, records, vectors):
