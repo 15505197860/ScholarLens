@@ -1,6 +1,8 @@
 import re
+from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
+from .classification import Prediction, rank_topics
 from .papers import load_model, paper_files, read_paper
 from .search import update_paths
 
@@ -35,7 +37,7 @@ def summary(pages):
     return re.split(r"\bintroduction\b", parts[-1], maxsplit=1, flags=re.I)[0].strip() or text
 
 
-def classify(files, topics):
+def classify_baseline(files, topics):
     papers = {}
     for path in files:
         pages = read_paper(path, limit=2)
@@ -55,6 +57,13 @@ def classify(files, topics):
                        for term in terms)
             row[i] += 0.2 * min(hits, 3)
         yield path, topics[row.argmax()]
+
+
+@dataclass(frozen=True)
+class ArchiveMove:
+    source: Path
+    target: Path
+    prediction: Prediction
 
 
 def organize(path, topic_list, single, dry_run):
@@ -77,10 +86,10 @@ def plan_archive(path, topic_list, single):
         root = path.resolve()
 
     # 先固定文件列表，再执行移动，避免重复扫描新建目录。
-    plan = {}
+    plan = []
     planned = set()
-    for source, topic in classify(files, topics):
-        folder = root / topic
+    for source, prediction in rank_topics(files, topics):
+        folder = root / prediction.topic
         target = folder / source.name
         if source == target:
             print(f"已归档：{source}")
@@ -91,15 +100,17 @@ def plan_archive(path, topic_list, single):
             print(f"目标已存在，跳过：{target}")
             continue
         planned.add(target)
-        plan[source] = target
-        print(f"{source} → {target}")
+        plan.append(ArchiveMove(source, target, prediction))
+        note = f"（建议复核，备选 {prediction.alternative}）" if prediction.needs_review else ""
+        print(f"{source} → {target}{note}")
     return plan
 
 
 def move_papers(plan):
     moved = {}
     try:
-        for source, target in plan.items():
+        for move in plan:
+            source, target = move.source, move.target
             if target.parent.is_symlink() or target.exists() or target.is_symlink():
                 raise ValueError(f"目标已变化，请重新预览：{target}")
             target.parent.mkdir(exist_ok=True)

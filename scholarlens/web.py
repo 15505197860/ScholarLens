@@ -154,8 +154,11 @@ def preview(request: Archive):
         token = token_urlsafe(24)
         plans.clear()
         plans[token] = plan
-        return {"token": token, "moves": [{"source": str(a), "target": str(b)}
-                                          for a, b in plan.items()]}
+        return {"token": token, "moves": [
+            {"source": str(item.source), "target": str(item.target),
+             "alternative": item.prediction.alternative, "needs_review": item.prediction.needs_review}
+            for item in plan
+        ]}
 
 
 @app.post("/api/move")

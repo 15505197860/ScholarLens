@@ -15,14 +15,15 @@
 | 论文问答 | 网页支持分项检索、证据核对和原文引用 |
 | 演示与提交 | [运行截图](#运行截图)已收录，最终提交 GitHub 仓库链接 |
 
-已完成课程提供的 50 篇论文和 COCO128 全部 128 张图片的评测。论文分类准确率为 70%，当前默认的纯 MiniLM 在中文论文检索中的首位命中率为 56%。查询、标签与逐条结果见[评测说明](evaluation/README.md)。
+已完成课程提供的 50 篇论文和 COCO128 全部 128 张图片的评测。论文分类准确率从 70% 提升到 90%，当前默认的纯 MiniLM 在中文论文检索中的首位命中率为 56%。查询、标签与逐条结果见[评测说明](evaluation/README.md)。
 
 ## 目录结构
 
 - `main.py` 解析命令行参数。
 - `scholarlens/papers.py` 读取 PDF 并加载模型。
 - `scholarlens/search.py` 构建索引、搜索片段并更新文件路径。
-- `scholarlens/archive.py` 分类并移动论文。
+- `scholarlens/classification.py` 从标题和摘要预测主题。
+- `scholarlens/archive.py` 预览并移动论文。
 - `scholarlens/images.py` 编码图片并执行图文检索。
 - `scholarlens/figures.py` 定位论文图表并融合图注和图像特征。
 - `scholarlens/storage.py` 保存和读取本地索引。
@@ -99,7 +100,7 @@ python main.py organize_papers data/papers --topics "CV,NLP,RL"
 
 单篇归档在论文所在目录下创建主题文件夹。批量归档递归扫描指定目录，将 PDF 移到该目录下的主题文件夹。目标重名时跳过。已建库的论文会同步更新索引路径，新论文需要重新建库才能搜索。
 
-分类优先使用前两页中的摘要，按主题相似度和领域术语匹配结果归档。支持自定义主题。
+分类使用标题、摘要、主题描述和区分性短语。支持自定义主题。预览会标记首选和备选主题分差较小的论文，建议确认主题后再移动。见[论文分类对照](evaluation/README.md#论文分类对照)。
 
 ## 以文搜图
 
@@ -141,6 +142,6 @@ BERT 原论文的两项预训练任务分别附有原文证据和 PDF 页码。
 
 ### 批量归档
 
-对三篇论文副本执行分类，归档后生成 CV 和 NLP 文件夹。
+用四篇论文副本预览归档。CLIP 归为 Multimodal，BLIP-2 的候选分数接近，界面提示复核。
 
-![归档后的文件路径](docs/screenshots/archive.png)
+![归档预览与复核提示](docs/screenshots/archive.png)

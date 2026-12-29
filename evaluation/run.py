@@ -40,7 +40,7 @@ def evaluate_papers():
     if not available:
         raise ValueError("请先准备课程论文")
     build_index(available)
-    predictions = dict(archive.classify(available, topics))
+    predictions = dict(archive.classify_baseline(available, topics))
     results = []
     for row, file in zip(rows, files):
         if file not in predictions:

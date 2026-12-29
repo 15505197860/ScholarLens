@@ -74,6 +74,7 @@ label input, label select { padding: 11px; border-radius: 8px; border: 1px solid
 .move { padding: 18px; gap: 18px; overflow-wrap: anywhere; font-size: 14px; }
 .move span:first-child { width: 32%; }
 .move strong { color: var(--accent); }
+.archive-review { color: #805119; }
 dialog { width: min(540px, 92%); padding: 30px; color: inherit; border: 0; border-radius: 16px; }
 dialog::backdrop { background: #102e2c80; }
 dialog label, dialog p, dialog .actions { margin-top: 20px; }

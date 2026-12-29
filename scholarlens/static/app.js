@@ -246,12 +246,17 @@ $("archive").onsubmit = event => {
     const plan = await api("preview", {
       path: $("source").value.trim(), topics: $("topics").value, single: $("mode").value === "single"
     });
-    status(plan.moves.length ? "归档预览 · " + plan.moves.length + " 篇" : "没有需要移动的论文");
+    const reviews = plan.moves.filter(item => item.needs_review).length;
+    const reviewSummary = reviews ? " · " + reviews + " 篇建议复核" : "";
+    status(plan.moves.length ? "归档预览 · " + plan.moves.length + " 篇" + reviewSummary : "没有需要移动的论文");
     for (const item of plan.moves) {
       const row = element("div", "", "move");
       const folder = item.target.split(/[\\/]/).at(-2);
       row.append(element("span", filename(item.source)), element("span", "→"),
         element("strong", folder + "/" + filename(item.target)));
+      if (item.needs_review) {
+        row.append(element("span", "建议复核 · 备选 " + item.alternative, "archive-review"));
+      }
       row.title = item.source + " → " + item.target;
       results.append(row);
     }
