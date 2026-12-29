@@ -2,6 +2,8 @@ const $ = id => document.getElementById(id);
 const views = {
   papers: { title: "论文检索", directory: "data/papers", placeholder: "输入研究问题、论文标题或关键词",
     examples: ["哪篇论文提出了自注意力架构？", "图像识别中的残差网络", "BERT 预训练"] },
+  research: { title: "论文问答", placeholder: "输入论文问题，或比较两个模型",
+    examples: ["Transformer 和 BERT 的预训练方式有什么区别？", "Transformer 的自注意力怎样计算？"] },
   images: { title: "以文搜图", directory: "data/coco128/images/train2017", placeholder: "用一句话描述你想找的画面",
     examples: ["棒球场上的球员", "一只狗", "街道上的公交车"] },
   figures: { title: "论文图表检索", directory: "data/papers", placeholder: "输入图表内容、模型名或实验指标",
@@ -127,13 +129,50 @@ function card(item, question) {
   return article;
 }
 
+function showAnswer(answer) {
+  const summary = element("article", "", "research-answer");
+  for (const claim of answer.claims) {
+    const line = element("p", claim.text + " ");
+    for (const id of claim.citations) {
+      const reference = element("a", "[" + id + "]");
+      reference.href = "#citation-" + id;
+      line.append(reference, " ");
+    }
+    summary.append(line);
+  }
+  if (answer.gap) summary.append(element("p", answer.gap, "cloud-note"));
+  results.replaceChildren(summary);
+  if (!answer.sources.length) return;
+  results.append(element("h2", "原文证据"));
+  for (const source of answer.sources) {
+    const number = library.papers.indexOf(source.path);
+    const evidence = element("article", "", "research-answer");
+    evidence.id = "citation-" + source.id;
+    evidence.append(element("strong", "[" + source.id + "] " + source.paper + " · 第 " + source.page + " 页"),
+      element("blockquote", source.quote));
+    if (number >= 0) {
+      const link = element("a", "查看 PDF 原文 ↗");
+      link.href = "/api/file/papers/" + number + "#page=" + source.page;
+      link.target = "_blank";
+      link.rel = "noopener";
+      evidence.append(link);
+    }
+    results.append(evidence);
+  }
+}
+
 function switchView(next) {
   view = next;
   const config = views[view];
   const archive = view === "archive";
+  const research = view === "research";
   document.querySelectorAll("nav button").forEach(node => node.classList.toggle("active", node.dataset.view === view));
   $("title").textContent = config.title;
   $("import").hidden = $("search").hidden = $("examples").hidden = archive;
+  $("import").hidden = archive || research;
+  $("cloudNote").hidden = !research;
+  $("count").hidden = research;
+  $("submitSearch").textContent = research ? "生成回答" : "搜索";
   $("archive").hidden = !archive;
   results.className = view;
   results.replaceChildren();
@@ -145,8 +184,12 @@ function switchView(next) {
   $("query").value = "";
   $("examples").replaceChildren(...config.examples.map(text => button(text, () => {
     $("query").value = text;
-    $("search").requestSubmit();
+    if (!research) $("search").requestSubmit();
   })));
+  if (research) {
+    status(library.cloud ? "" : "请配置 OKAI_API_KEY 后重启服务。");
+    return;
+  }
   const files = library[view];
   const unit = { papers: "篇论文", images: "张图片", figures: "个图表" };
   status(files.length ? "已入库 · " + files.length + " " + unit[view] : "请先导入目录建立索引");
@@ -158,6 +201,17 @@ $("search").onsubmit = event => {
   event.preventDefault();
   const text = $("query").value.trim();
   if (!text) return status("请输入搜索内容", true);
+  if (view === "research") {
+    if (!library.cloud) return status("请配置 OKAI_API_KEY 后重启服务。", true);
+    results.replaceChildren();
+    run("正在检索论文、核对证据并生成回答…", async () => {
+      const answer = await api("research", { text });
+      showAnswer(answer);
+      const { covered, total } = answer.coverage;
+      status("已回答 " + covered + " / " + total + " 项 · 引用 " + answer.sources.length + " 段原文");
+    });
+    return;
+  }
   run("正在检索，首次运行需要加载模型…", async () => {
     const hits = await api("search/" + view, { text, count: Number($("count").value) });
     results.replaceChildren(...hits.map(item => card(item, text)));

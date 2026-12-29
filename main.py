@@ -4,7 +4,7 @@ from pathlib import Path
 from scholarlens.archive import organize
 from scholarlens.figures import index_figures, search_figure
 from scholarlens.images import index_images, search_image
-from scholarlens.search import index_papers, search_paper
+from scholarlens.search import DEFAULT_METHOD, METHODS, index_papers, search_paper
 
 
 def main():
@@ -19,6 +19,9 @@ def main():
         search.add_argument("query")
         search.add_argument("--top-k", type=int, default=5)
         search.add_argument("--files-only", action="store_true")
+        if command == "search_paper":
+            search.add_argument("--method", choices=METHODS, default=DEFAULT_METHOD,
+                                help="选择论文检索方式（默认：纯语义）")
     figures = commands.add_parser("search_figure")
     figures.add_argument("query")
     figures.add_argument("--top-k", type=int, default=5)
@@ -36,7 +39,7 @@ def main():
         elif args.command == "index_papers":
             index_papers(args.directory)
         elif args.command == "search_paper":
-            search_paper(args.query, args.top_k, args.files_only)
+            search_paper(args.query, args.top_k, args.files_only, args.method)
         elif args.command == "index_images":
             index_images(args.directory)
         elif args.command == "search_image":

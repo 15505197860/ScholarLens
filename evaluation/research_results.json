@@ -1,0 +1,322 @@
+[
+  {
+    "case": "bert",
+    "repeat": 1,
+    "question": "BERT 原论文的 Masked LM 和 Next Sentence Prediction 分别怎么构造训练任务？",
+    "seconds": 30.8,
+    "http": 200,
+    "passed": true,
+    "result": {
+      "queries": [
+        "BERT original paper Masked LM pre-training task construction",
+        "BERT original paper Next Sentence Prediction training task construction"
+      ],
+      "claims": [
+        {
+          "aspect": 1,
+          "text": "Masked LM：随机选取输入中的一部分 token，训练模型预测这些被选中 token 的原始词表 ID。选中位置中，80% 替换为 [MASK]，10% 替换为随机词，10% 保持原词不变；论文说明遮盖率为 15%。",
+          "citations": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "aspect": 2,
+          "text": "Next Sentence Prediction：为输入构造句子 A、B，50% 令 B 是语料中紧接 A 的下一句并标为 IsNext，50% 从语料随机抽取 B 并标为 NotNext；用表示 [CLS] 的 C 做 NSP 预测。",
+          "citations": [
+            5,
+            6
+          ]
+        }
+      ],
+      "gap": "",
+      "sources": [
+        {
+          "id": 1,
+          "paper": "1810.04805.pdf",
+          "page": 1,
+          "quote": "In this paper, we improve the ﬁne-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidi- rectionality constraint by using a “masked lan- guage model” (MLM) pre-training objective, in- spired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked"
+        },
+        {
+          "id": 2,
+          "paper": "1810.04805.pdf",
+          "page": 12,
+          "quote": "• 80% of the time: Replace the word with the [MASK] token, e.g., my dog is hairy →"
+        },
+        {
+          "id": 3,
+          "paper": "1810.04805.pdf",
+          "page": 12,
+          "quote": "• 10% of the time: Replace the word with a random word, e.g., my dog is hairy →my"
+        },
+        {
+          "id": 4,
+          "paper": "1810.04805.pdf",
+          "page": 12,
+          "quote": "• 10% of the time: Keep the word un- changed, e.g., my dog is hairy →my dog"
+        },
+        {
+          "id": 5,
+          "paper": "1810.04805.pdf",
+          "page": 4,
+          "quote": "Task #2: Next Sentence Prediction (NSP) Many important downstream tasks such as Ques- tion Answering (QA) and Natural Language Infer- ence (NLI) are based on understanding the rela- tionship between two sentences, which is not di- rectly captured by language modeling. In order to train a model that understands sentence rela- tionships, we pre-train for a binarized next sen- tence prediction task that can be trivially gener- ated from any monolingual corpus. Speciﬁcally, when choosing the sentences A and B for each pre- training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext). As we show in Figure 1, C is used for next sentence predic- tion (NSP).5 Despite its simplicity, we demon- strate in Section 5.1 that pre-training towards this task is very beneﬁcial to both QA and NLI. 6"
+        },
+        {
+          "id": 6,
+          "paper": "1810.04805.pdf",
+          "page": 13,
+          "quote": "To generate each training input sequence, we sam- ple two spans of text from the corpus, which we refer to as “sentences” even though they are typ- ically much longer than single sentences (but can be shorter also). The ﬁrst sentence receives the A embedding and the second receives the B embed- ding. 50% of the time B is the actual next sentence that follows A and 50% of the time it is a random sentence, which is done for the “next sentence pre- diction” task. They are sampled such that the com- bined length is ≤512 tokens. The LM masking is applied after WordPiece tokenization with a uni- form masking rate of 15%, and no special consid- eration given to partial word pieces."
+        }
+      ],
+      "coverage": {
+        "covered": 2,
+        "total": 2
+      }
+    }
+  },
+  {
+    "case": "bert",
+    "repeat": 2,
+    "question": "BERT 原论文的 Masked LM 和 Next Sentence Prediction 分别怎么构造训练任务？",
+    "seconds": 13.8,
+    "http": 200,
+    "passed": true,
+    "result": {
+      "queries": [
+        "BERT original paper Masked LM training task construction",
+        "BERT original paper Next Sentence Prediction training task construction"
+      ],
+      "claims": [
+        {
+          "aspect": 1,
+          "text": "Masked LM 随机遮盖输入中的部分 token，训练模型预测被遮盖 token 原本的词表 ID；遮盖率为 15%，其中 80% 替换为 [MASK]，其余按论文所述采用随机词或保持原 token。给出的证据明确支持预测目标、随机遮盖和 80% 替换规则，但未包含其余两种处理的具体比例。",
+          "citations": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "aspect": 2,
+          "text": "NSP 从语料中抽取两个文本片段作为 A、B：50% 的样本中 B 是 A 的实际后续片段（IsNext），另 50% 中 B 是语料里的随机片段（NotNext），模型据此进行二分类预测。",
+          "citations": [
+            5,
+            6
+          ]
+        }
+      ],
+      "gap": "",
+      "sources": [
+        {
+          "id": 1,
+          "paper": "1810.04805.pdf",
+          "page": 1,
+          "quote": "In this paper, we improve the ﬁne-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidi- rectionality constraint by using a “masked lan- guage model” (MLM) pre-training objective, in- spired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked"
+        },
+        {
+          "id": 3,
+          "paper": "1810.04805.pdf",
+          "page": 12,
+          "quote": "• 80% of the time: Replace the word with the [MASK] token, e.g., my dog is hairy →"
+        },
+        {
+          "id": 4,
+          "paper": "1810.04805.pdf",
+          "page": 12,
+          "quote": "The advantage of this procedure is that the Transformer encoder does not know which words it will be asked to predict or which have been re- placed by random words, so it is forced to keep a distributional contextual representation of ev- ery input token. Additionally, because random replacement only occurs for 1.5% of all tokens (i.e., 10% of 15%), this does not seem to harm the model’s language understanding capability. In Section C.2, we evaluate the impact this proce- dure."
+        },
+        {
+          "id": 5,
+          "paper": "1810.04805.pdf",
+          "page": 4,
+          "quote": "Task #2: Next Sentence Prediction (NSP) Many important downstream tasks such as Ques- tion Answering (QA) and Natural Language Infer- ence (NLI) are based on understanding the rela- tionship between two sentences, which is not di- rectly captured by language modeling. In order to train a model that understands sentence rela- tionships, we pre-train for a binarized next sen- tence prediction task that can be trivially gener- ated from any monolingual corpus. Speciﬁcally, when choosing the sentences A and B for each pre- training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext). As we show in Figure 1, C is used for next sentence predic- tion (NSP).5 Despite its simplicity, we demon- strate in Section 5.1 that pre-training towards this task is very beneﬁcial to both QA and NLI. 6"
+        },
+        {
+          "id": 6,
+          "paper": "1810.04805.pdf",
+          "page": 13,
+          "quote": "To generate each training input sequence, we sam- ple two spans of text from the corpus, which we refer to as “sentences” even though they are typ- ically much longer than single sentences (but can be shorter also). The ﬁrst sentence receives the A embedding and the second receives the B embed- ding. 50% of the time B is the actual next sentence that follows A and 50% of the time it is a random sentence, which is done for the “next sentence pre- diction” task. They are sampled such that the com- bined length is ≤512 tokens. The LM masking is applied after WordPiece tokenization with a uni- form masking rate of 15%, and no special consid- eration given to partial word pieces."
+        }
+      ],
+      "coverage": {
+        "covered": 2,
+        "total": 2
+      }
+    }
+  },
+  {
+    "case": "comparison",
+    "repeat": 1,
+    "question": "对比 Attention Is All You Need 原论文与 BERT 原论文的训练任务和学习目标，分别引用两篇原文。",
+    "seconds": 12.9,
+    "http": 200,
+    "passed": true,
+    "result": {
+      "queries": [
+        "Attention Is All You Need training task objective original paper",
+        "BERT pre-training tasks objective original paper"
+      ],
+      "claims": [
+        {
+          "aspect": 1,
+          "text": "《Attention Is All You Need》提出 Transformer 架构，并以机器翻译作为训练与评测任务：论文报告了 WMT 2014 英德、英法翻译实验。所给原文没有说明具体学习目标或损失函数，因此无法据此核对其目标细节。",
+          "citations": [
+            1
+          ]
+        },
+        {
+          "aspect": 2,
+          "text": "BERT 的预训练任务包括掩码语言模型（MLM）：随机遮盖输入中的部分 token，并根据上下文预测被遮盖 token 的原词表 ID；论文还使用下一句预测（NSP）任务联合预训练文本对表示。",
+          "citations": [
+            3,
+            4
+          ]
+        }
+      ],
+      "gap": "",
+      "sources": [
+        {
+          "id": 1,
+          "paper": "1706.03762.pdf",
+          "page": 1,
+          "quote": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data."
+        },
+        {
+          "id": 3,
+          "paper": "1810.04805.pdf",
+          "page": 1,
+          "quote": "In this paper, we improve the ﬁne-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidi- rectionality constraint by using a “masked lan- guage model” (MLM) pre-training objective, in- spired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked"
+        },
+        {
+          "id": 4,
+          "paper": "1810.04805.pdf",
+          "page": 2,
+          "quote": "word based only on its context. Unlike left-to- right language model pre-training, the MLM ob- jective enables the representation to fuse the left and the right context, which allows us to pre- train a deep bidirectional Transformer. In addi- tion to the masked language model, we also use a “next sentence prediction” task that jointly pre- trains text-pair representations. The contributions of our paper are as follows:"
+        }
+      ],
+      "coverage": {
+        "covered": 2,
+        "total": 2
+      }
+    }
+  },
+  {
+    "case": "comparison",
+    "repeat": 2,
+    "question": "对比 Attention Is All You Need 原论文与 BERT 原论文的训练任务和学习目标，分别引用两篇原文。",
+    "seconds": 14.2,
+    "http": 200,
+    "passed": true,
+    "result": {
+      "queries": [
+        "\"Attention Is All You Need\" training objective training task original paper",
+        "BERT pre-training tasks masked language model next sentence prediction original paper"
+      ],
+      "claims": [
+        {
+          "aspect": 1,
+          "text": "《Attention Is All You Need》描述的是有监督的序列转换训练：编码器把输入序列映射为连续表示，解码器基于这些表示自回归地逐个生成目标序列符号；训练使用 WMT 英德、英法句对数据。所给原文没有直接说明其损失函数或更具体的学习目标，因此这部分无法据此核实。",
+          "citations": [
+            1,
+            2
+          ]
+        },
+        {
+          "aspect": 2,
+          "text": "BERT 的预训练包含两个任务：掩码语言模型（MLM）随机遮盖部分输入词元，并以其上下文预测被遮盖词元的原词表 ID；下一句预测（NSP）判断句子 B 是否为句子 A 的实际后续句。论文说明 MLM 让表示融合左右文，NSP 用于预训练文本对表示。",
+          "citations": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "gap": "",
+      "sources": [
+        {
+          "id": 1,
+          "paper": "1706.03762.pdf",
+          "page": 7,
+          "quote": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source- target vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens."
+        },
+        {
+          "id": 2,
+          "paper": "1706.03762.pdf",
+          "page": 2,
+          "quote": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence of continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output sequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next."
+        },
+        {
+          "id": 3,
+          "paper": "1810.04805.pdf",
+          "page": 1,
+          "quote": "In this paper, we improve the ﬁne-tuning based approaches by proposing BERT: Bidirectional Encoder Representations from Transformers. BERT alleviates the previously mentioned unidi- rectionality constraint by using a “masked lan- guage model” (MLM) pre-training objective, in- spired by the Cloze task (Taylor, 1953). The masked language model randomly masks some of the tokens from the input, and the objective is to predict the original vocabulary id of the masked"
+        },
+        {
+          "id": 4,
+          "paper": "1810.04805.pdf",
+          "page": 2,
+          "quote": "word based only on its context. Unlike left-to- right language model pre-training, the MLM ob- jective enables the representation to fuse the left and the right context, which allows us to pre- train a deep bidirectional Transformer. In addi- tion to the masked language model, we also use a “next sentence prediction” task that jointly pre- trains text-pair representations. The contributions of our paper are as follows:"
+        },
+        {
+          "id": 5,
+          "paper": "1810.04805.pdf",
+          "page": 4,
+          "quote": "In order to train a deep bidirectional representa- tion, we simply mask some percentage of the input tokens at random, and then predict those masked tokens. We refer to this procedure as a “masked LM” (MLM), although it is often referred to as a Cloze task in the literature (Taylor, 1953). In this case, the ﬁnal hidden vectors corresponding to the mask tokens are fed into an output softmax over the vocabulary, as in a standard LM. In all of our experiments, we mask 15% of all WordPiece to- kens in each sequence at random. In contrast to denoising auto-encoders (Vincent et al., 2008), we only predict the masked words rather than recon- structing the entire input."
+        },
+        {
+          "id": 6,
+          "paper": "1810.04805.pdf",
+          "page": 4,
+          "quote": "Task #2: Next Sentence Prediction (NSP) Many important downstream tasks such as Ques- tion Answering (QA) and Natural Language Infer- ence (NLI) are based on understanding the rela- tionship between two sentences, which is not di- rectly captured by language modeling. In order to train a model that understands sentence rela- tionships, we pre-train for a binarized next sen- tence prediction task that can be trivially gener- ated from any monolingual corpus. Speciﬁcally, when choosing the sentences A and B for each pre- training example, 50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext). As we show in Figure 1, C is used for next sentence predic- tion (NSP).5 Despite its simplicity, we demon- strate in Section 5.1 that pre-training towards this task is very beneﬁcial to both QA and NLI. 6"
+        }
+      ],
+      "coverage": {
+        "covered": 2,
+        "total": 2
+      }
+    }
+  },
+  {
+    "case": "missing",
+    "repeat": 1,
+    "question": "Attention Is All You Need 原论文报告的 ImageNet-1K 图像分类 Top-1 准确率是多少？请引用原文实验结果。",
+    "seconds": 6.9,
+    "http": 200,
+    "passed": true,
+    "result": {
+      "queries": [
+        "\"Attention Is All You Need\" ImageNet-1K Top-1 accuracy experimental results"
+      ],
+      "claims": [],
+      "gap": "证据不足：核对《Attention Is All You Need》原论文是否报告 ImageNet-1K 图像分类 Top-1 准确率，并检索原文实验结果。",
+      "sources": [],
+      "coverage": {
+        "covered": 0,
+        "total": 1
+      }
+    }
+  },
+  {
+    "case": "missing",
+    "repeat": 2,
+    "question": "Attention Is All You Need 原论文报告的 ImageNet-1K 图像分类 Top-1 准确率是多少？请引用原文实验结果。",
+    "seconds": 6.0,
+    "http": 200,
+    "passed": true,
+    "result": {
+      "queries": [
+        "\"Attention Is All You Need\" ImageNet top-1 accuracy experimental results"
+      ],
+      "claims": [],
+      "gap": "证据不足：核对《Attention Is All You Need》原论文是否报告 ImageNet-1K 图像分类实验及其 Top-1 准确率，并定位原文实验结果。",
+      "sources": [],
+      "coverage": {
+        "covered": 0,
+        "total": 1
+      }
+    }
+  }
+]

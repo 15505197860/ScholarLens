@@ -12,9 +12,10 @@
 | 单篇与批量分类 | 已实现 `add_paper`、`organize_papers` |
 | 图片建库与以文搜图 | 已实现 `index_images`、`search_image` |
 | 论文图表检索 | 已实现 `index_figures`、`search_figure` |
+| 论文问答 | 网页支持分项检索、证据核对和原文引用 |
 | 演示与提交 | [运行截图](#运行截图)已收录，最终提交 GitHub 仓库链接 |
 
-已完成课程提供的 50 篇论文和 COCO128 全部 128 张图片的评测。论文分类准确率为 70%，中文论文检索首位命中率为 52%。查询、标签与逐条结果见[评测说明](evaluation/README.md)。
+已完成课程提供的 50 篇论文和 COCO128 全部 128 张图片的评测。论文分类准确率为 70%，当前默认的纯 MiniLM 在中文论文检索中的首位命中率为 56%。查询、标签与逐条结果见[评测说明](evaluation/README.md)。
 
 ## 目录结构
 
@@ -47,9 +48,13 @@ python main.py web
 
 网页与下方六个命令共用索引和处理逻辑。检索与分类在本地运行。
 
-### 可选的云端解读
+### 论文问答与云端解读
 
-在项目根目录的 `.env` 中设置 `OKAI_API_KEY` 并重启服务。点击搜索结果的「AI 解读」时，服务会将问题和选中的论文片段发送到 `okai.la`，由 `gpt-6.2-sol` 生成中文解释。密钥仅由服务端读取，`.env` 已加入 Git 忽略规则。
+在项目根目录的 `.env` 中设置 `OKAI_API_KEY` 并重启服务。在「论文问答」可提出研究问题或比较两篇论文。纯 MiniLM 检索候选片段，云端 Agent 筛选原文证据并生成回答，引用可跳到 PDF 页码。提交问答会将问题和命中页的候选文本发送到 `sub2.okai.la`，使用 `gpt-6.2-astra`。
+
+可以试问「BERT 原论文的 Masked LM 和 Next Sentence Prediction 分别怎么构造训练任务？」每个子问题独立检索和审查证据，缺少依据的项会单独提示。见[问答评测](evaluation/README.md#论文问答验收)。
+
+搜索结果上的「AI 解读」使用同一云端模型，只提交当前问题和选中的片段。密钥仅由服务端读取，`.env` 已加入 Git 忽略规则。
 
 ## 论文检索
 
@@ -64,6 +69,12 @@ python main.py search_paper "Transformer" --files-only
 每次建库都会递归扫描指定目录，用新索引替换 `.scholarlens/papers.npz`。移动或修改论文后请重新建库。
 
 PyMuPDF 按页提取文本，搜索结果显示每篇论文中最匹配的片段和 PDF 页码。
+
+网页和命令行默认使用纯 MiniLM（`semantic`），直接比较原始查询与论文片段的语义相似度。命令行可用 `--method` 选择 `hybrid`、`bm25` 或旧版 `legacy`。见[论文检索对照](evaluation/README.md#论文检索对照)。
+
+```powershell
+python main.py search_paper "视觉 Transformer" --method hybrid --top-k 5
+```
 
 ## 论文图表检索
 
@@ -106,9 +117,15 @@ python main.py search_image "一只狗" --files-only
 
 ### 论文检索
 
-搜索自注意力架构，首条结果定位到 Transformer 论文第 2 页。
+在 50 篇课程论文中搜索 Transformer，结果可跳到命中片段的 PDF 页码。
 
 ![论文检索结果](docs/screenshots/papers.png)
+
+### 论文问答
+
+BERT 原论文的两项预训练任务分别附有原文证据和 PDF 页码。
+
+![论文问答与原文引用](docs/screenshots/research.png)
 
 ### 论文图表
 

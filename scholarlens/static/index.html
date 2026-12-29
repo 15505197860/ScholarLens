@@ -14,6 +14,7 @@
       <strong class="brand"><i></i>ScholarLens</strong>
       <nav aria-label="功能">
         <button data-view="papers">论文库 <small id="paperCount"></small></button>
+        <button data-view="research">论文问答</button>
         <button data-view="figures">论文图表 <small id="figureCount"></small></button>
         <button data-view="images">图片库 <small id="imageCount"></small></button>
         <button data-view="archive">分类归档</button>
@@ -34,9 +35,10 @@
         <option value="12">前 12 条</option>
         <option value="24">前 24 条</option>
       </select>
-      <button class="primary">搜索</button>
+      <button class="primary" id="submitSearch">搜索</button>
     </form>
     <div id="examples"></div>
+    <p id="cloudNote" class="cloud-note" hidden>生成回答时会将问题和候选论文页的文本发送至 sub2.okai.la。</p>
     <form id="archive" hidden>
       <label>归档方式<select id="mode"><option value="batch">批量整理</option><option value="single">单篇论文</option></select></label>
       <label>本地路径<input id="source" required value="data/papers"></label>

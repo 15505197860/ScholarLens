@@ -46,7 +46,8 @@ def evaluate_papers():
         if file not in predictions:
             results.append({**row, "error": "缺失或无法读取"})
             continue
-        hits = list(search.find_papers(row["query"], 5, INDEX))
+        # 基线报告固定使用原始方法，便于复现历史结果。
+        hits = list(search.find_papers(row["query"], 5, INDEX, method="legacy"))
         ids = [Path(hit[0]).stem for hit in hits]
         results.append({**row, "prediction": predictions[file], "hits": ids,
                         "rank": ids.index(file.stem) + 1 if file.stem in ids else None})

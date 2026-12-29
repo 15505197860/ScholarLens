@@ -103,3 +103,18 @@ dialog p { line-height: 1.7; color: var(--muted); white-space: pre-wrap; }
   #archive, #results.images { grid-template-columns: 1fr; }
   .move { flex-wrap: wrap; }
 }
+.research-answer {
+  padding: 1rem 1.25rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.research-answer blockquote {
+  margin: .65rem 0;
+  padding-left: .9rem;
+  border-left: 2px solid currentColor;
+}
+.cloud-note {
+  margin: .5rem 0 0;
+  color: #566760;
+  font-size: .86rem;
+}
