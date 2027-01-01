@@ -51,7 +51,7 @@ def indexed_paths(index, modified):
 
 
 def paths(kind):
-    index = search.INDEX if kind == "papers" else images.INDEX
+    index = {"papers": search.INDEX, "images": images.INDEX, "figures": figures.INDEX}[kind]
     if not index.exists():
         return []
     # 同一批缩略图共享路径表，索引更新后重新读取。
@@ -60,7 +60,7 @@ def paths(kind):
 
 @app.get("/api/library")
 def library():
-    records = load_index(figures.INDEX)[0] if figures.INDEX.exists() else []
+    records = paths("figures")
     return {"papers": paths("papers"), "images": paths("images"),
             "figures": [figure_result(i, row) for i, row in enumerate(records)],
             "cloud": cloud.configured(), "archive_undo": undo_info()}
@@ -73,7 +73,7 @@ def figure_result(number, row):
 
 @app.get("/api/figure/{number}")
 def figure(number: int, pdf: bool = False):
-    records, _ = load_index(figures.INDEX)
+    records = paths("figures")
     if not 0 <= number < len(records):
         raise HTTPException(404)
     path, page, _, box = records[number]

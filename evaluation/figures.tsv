@@ -1,0 +1,16 @@
+id	kind	arxiv_id	page	label	query
+F01	architecture	1706.03762	3	figure 1	Transformer 原论文里，编码器、解码器和自注意力模块的结构图在哪里？
+F02	architecture	2010.11929	3	figure 1	ViT 如何把一张图像拆成 patch 并送进 Transformer？找模型流程图。
+F03	architecture	1512.03385	2	figure 2	找 ResNet 残差块的示意图，能看见跳跃连接。
+F04	architecture	2005.12872	7	figure 2	DETR 用 CNN 提取图像特征，再用 Transformer 和 object queries 做检测的架构图。
+F05	architecture	2406.09246	4	figure 2	OpenVLA 把相机图像和语言命令变成七维机器人动作的模型图。
+F06	results_table	1706.03762	8	table 2	Transformer 原论文对比英德、英法翻译 BLEU 与训练成本的结果表。
+F07	results_table	1810.04805	6	table 1	BERT 原论文里，各项 GLUE 任务的测试得分汇总表。
+F08	results_table	2006.11239	5	table 1	DDPM 原论文的 CIFAR-10 生成结果表，包含 bits/dim 和 FID。
+F09	results_table	1707.06347	6	table 1	PPO 论文比较连续控制环境中不同算法平均成绩的表。
+F10	results_table	2304.02643	7	table 1	SAM 数据集里比较各地区和收入组代表性的表。
+F11	caption	2103.00020	7	figure 4	CLIP 用提示模板和提示集成提高零样本分类表现的对比图。
+F12	caption	2201.12086	5	figure 4	BLIP 用绿字和红字区分过滤器保留和丢弃的图片描述示例图。
+F13	caption	2204.14198	2	figure 1	找 Flamingo-80B 用少量图像或视频示例回答问题的输入输出示例图。
+F14	caption	2010.11929	7	figure 4	ViT 在预训练数据量变化时，ImageNet 少样本线性评估效果的曲线图。
+F15	caption	2406.09246	7	figure 3	OpenVLA 在 BridgeData V2 的 WidowX 机器人任务上与其他策略对比的图。

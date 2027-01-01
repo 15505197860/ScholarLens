@@ -195,7 +195,22 @@ function switchView(next) {
   const files = library[view];
   const unit = { papers: "篇论文", images: "张图片", figures: "个图表" };
   status(files.length ? "已入库 · " + files.length + " " + unit[view] : "请先导入目录建立索引");
-  results.replaceChildren(...files.map(item => card(view === "figures" ? item : { path: item })));
+  if (view === "figures") {
+    let offset = 0;
+    const more = button("加载更多图表", () => {
+      more.remove();
+      showFigureBatch();
+    }, "outline");
+    function showFigureBatch() {
+      const batch = files.slice(offset, offset + 24);
+      results.append(...batch.map(item => card(item)));
+      offset += batch.length;
+      if (offset < files.length) results.append(more);
+    }
+    showFigureBatch();
+  } else {
+    results.replaceChildren(...files.map(path => card({ path })));
+  }
 }
 
 document.querySelectorAll("nav button").forEach(node => node.onclick = () => switchView(node.dataset.view));
