@@ -57,8 +57,8 @@
   "metrics": {
     "queries": 15,
     "extracted": 15,
-    "hit_at_1": 7,
-    "hit_at_3": 9,
+    "hit_at_1": 10,
+    "hit_at_3": 11,
     "crops": {
       "complete": 15
     }
@@ -67,8 +67,8 @@
     "architecture": {
       "queries": 5,
       "extracted": 5,
-      "hit_at_1": 3,
-      "hit_at_3": 3,
+      "hit_at_1": 4,
+      "hit_at_3": 4,
       "crops": {
         "complete": 5
       }
@@ -76,7 +76,7 @@
     "results_table": {
       "queries": 5,
       "extracted": 5,
-      "hit_at_1": 2,
+      "hit_at_1": 3,
       "hit_at_3": 3,
       "crops": {
         "complete": 5
@@ -85,8 +85,8 @@
     "caption": {
       "queries": 5,
       "extracted": 5,
-      "hit_at_1": 2,
-      "hit_at_3": 3,
+      "hit_at_1": 3,
+      "hit_at_3": 4,
       "crops": {
         "complete": 5
       }
@@ -100,7 +100,7 @@
       "page": 3,
       "label": "figure 1",
       "query": "Transformer 原论文里，编码器、解码器和自注意力模块的结构图在哪里？",
-      "rank": 5,
+      "rank": 1,
       "target": {
         "arxiv_id": "1706.03762",
         "page": 3,
@@ -112,51 +112,52 @@
           420.44,
           399.42
         ],
-        "score": 0.7308
+        "score": 1.0908
       },
       "top_three": [
         {
-          "arxiv_id": "2005.12872",
-          "page": 7,
-          "label": "figure 2",
-          "caption": "Fig. 2: DETR uses a conventional CNN backbone to learn a 2D representation of an input image. The model ﬂattens it and supplements it with a positional encoding before passing it into a transformer encoder. A transformer decoder then takes as input a small ﬁxed number of learned positional embeddings, which we call object queries, and additionally attends to the encoder output. We pass each output embedding of the decoder to a shared feed forward network (FFN) that predicts either a detection (class and bounding box) or a “no object” class.",
-          "box": [
-            29.02,
-            29.01,
-            384.85,
-            126.55
-          ],
-          "score": 0.8707
-        },
-        {
-          "arxiv_id": "2010.11929",
+          "arxiv_id": "1706.03762",
           "page": 3,
           "label": "figure 1",
-          "caption": "Figure 1: Model overview. We split an image into ﬁxed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder. In order to perform classiﬁcation, we use the standard approach of adding an extra learnable “classiﬁcation token” to the sequence. The illustration of the Transformer encoder was inspired by Vaswani et al. (2017).",
+          "caption": "Figure 1: The Transformer - model architecture.",
           "box": [
-            136.66,
-            76.23,
-            475.5,
-            252.97
+            191.56,
+            67.0,
+            420.44,
+            399.42
           ],
-          "score": 0.7775
+          "score": 1.0908
         },
         {
-          "arxiv_id": "2112.10752",
-          "page": 26,
-          "label": "table 17",
-          "caption": "Table 17. Hyperparameters for the experiments with transformer encoders in Sec. 4.3.",
+          "arxiv_id": "1706.03762",
+          "page": 9,
+          "label": "table 3",
+          "caption": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.",
           "box": [
-            192.11,
-            378.17,
-            403.11,
-            447.3
+            107.0,
+            124.37,
+            509.74,
+            389.67
           ],
-          "score": 0.7456
+          "score": 0.9382
+        },
+        {
+          "arxiv_id": "1706.03762",
+          "page": 13,
+          "label": "figure 3",
+          "caption": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color.",
+          "box": [
+            103.0,
+            67.79,
+            509.72,
+            307.06
+          ],
+          "score": 0.9281
         }
       ],
       "crop": "complete",
-      "crop_note": "保留编码器、解码器、位置编码和输入输出标注。"
+      "crop_note": "保留编码器、解码器、位置编码和输入输出标注。",
+      "baseline_rank": 5
     },
     {
       "id": "F02",
@@ -177,7 +178,7 @@
           475.5,
           252.97
         ],
-        "score": 0.7366
+        "score": 1.0966
       },
       "top_three": [
         {
@@ -191,37 +192,38 @@
             475.5,
             252.97
           ],
-          "score": 0.7366
+          "score": 1.0966
         },
         {
-          "arxiv_id": "2212.09748",
+          "arxiv_id": "1706.03762",
           "page": 3,
-          "label": "figure 3",
-          "caption": "Figure 3. The Diffusion Transformer (DiT) architecture. Left: We train conditional latent DiT models. The input latent is decomposed into patches and processed by several DiT blocks. Right: Details of our DiT blocks. We experiment with variants of standard transformer blocks that incorporate conditioning via adaptive layer norm, cross-attention and extra input tokens. Adaptive layer norm works best.",
+          "label": "figure 1",
+          "caption": "Figure 1: The Transformer - model architecture.",
           "box": [
-            45.11,
-            56.04,
-            558.86,
-            287.41
+            191.56,
+            67.0,
+            420.44,
+            399.42
           ],
-          "score": 0.6349
+          "score": 0.9785
         },
         {
-          "arxiv_id": "2111.06377",
-          "page": 7,
-          "label": "figure 9",
-          "caption": "Figure 9. Partial ﬁne-tuning results of ViT-L w.r.t. the number of ﬁne-tuned Transformer blocks under the default settings from Table 1. Tuning 0 blocks is linear probing; 24 is full ﬁne-tuning. Our MAE representations are less linearly separable, but are con- sistently better than MoCo v3 if one or more blocks are tuned.",
+          "arxiv_id": "2010.11929",
+          "page": 9,
+          "label": "figure 7",
+          "caption": "Figure 7: Left: Filters of the initial linear embedding of RGB values of ViT-L/32. Center: Sim- ilarity of position embeddings of ViT-L/32. Tiles show the cosine similarity between the position embedding of the patch with the indicated row and column and the position embeddings of all other patches. Right: Size of attended area by head and network depth. Each dot shows the mean attention distance across images for one of 16 heads at one layer. See Appendix D.7 for details.",
           "box": [
-            315.67,
-            60.03,
-            538.3,
-            176.14
+            97.48,
+            85.37,
+            509.0,
+            214.17
           ],
-          "score": 0.6344
+          "score": 0.9741
         }
       ],
       "crop": "complete",
-      "crop_note": "保留图像 patch 输入、ViT 流程与右侧编码器细节。"
+      "crop_note": "保留图像 patch 输入、ViT 流程与右侧编码器细节。",
+      "baseline_rank": 1
     },
     {
       "id": "F03",
@@ -230,7 +232,7 @@
       "page": 2,
       "label": "figure 2",
       "query": "找 ResNet 残差块的示意图，能看见跳跃连接。",
-      "rank": 31,
+      "rank": 10,
       "target": {
         "arxiv_id": "1512.03385",
         "page": 2,
@@ -242,7 +244,7 @@
           236.58,
           158.15
         ],
-        "score": 0.4647
+        "score": 0.8247
       },
       "top_three": [
         {
@@ -256,37 +258,38 @@
             540.93,
             147.98
           ],
-          "score": 0.8524
+          "score": 1.2124
         },
         {
-          "arxiv_id": "1703.06870",
-          "page": 8,
-          "label": "table 6",
-          "caption": "Table 6. RoIAlign vs. RoIPool for keypoint detection on minival. The backbone is ResNet-50-FPN.",
-          "box": [
-            336.46,
-            357.73,
-            517.51,
-            401.58
-          ],
-          "score": 0.7137
-        },
-        {
-          "arxiv_id": "1703.06870",
-          "page": 4,
+          "arxiv_id": "1512.03385",
+          "page": 5,
           "label": "figure 4",
-          "caption": "Figure 4. Head Architecture: We extend two existing Faster R- CNN heads [19, 27]. Left/Right panels show the heads for the ResNet C4 and FPN backbones, from [19] and [27], respectively, to which a mask branch is added. Numbers denote spatial resolu- tion and channels. Arrows denote either conv, deconv, or fc layers as can be inferred from context (conv preserves spatial dimension while deconv increases it). All convs are 3×3, except the output conv which is 1×1, deconvs are 2×2 with stride 2, and we use ReLU [31] in hidden layers. Left: ‘res5’ denotes ResNet’s ﬁfth stage, which for simplicity we altered so that the ﬁrst conv oper- ates on a 7×7 RoI with stride 1 (instead of 14×14 / stride 2 as in [19]). Right: ‘×4’ denotes a stack of four consecutive convs.",
+          "caption": "Figure 4. Training on ImageNet. Thin curves denote training error, and bold curves denote validation error of the center crops. Left: plain networks of 18 and 34 layers. Right: ResNets of 18 and 34 layers. In this plot, the residual networks have no extra parameter compared to their plain counterparts.",
           "box": [
-            303.86,
-            66.62,
-            550.12,
-            149.31
+            79.76,
+            246.4,
+            515.45,
+            392.29
           ],
-          "score": 0.7133
+          "score": 1.0569
+        },
+        {
+          "arxiv_id": "1512.03385",
+          "page": 8,
+          "label": "figure 6",
+          "caption": "Figure 6. Training on CIFAR-10. Dashed lines denote training error, and bold lines denote testing error. Left: plain networks. The error of plain-110 is higher than 60% and not displayed. Middle: ResNets. Right: ResNets with 110 and 1202 layers.",
+          "box": [
+            94.61,
+            67.04,
+            500.63,
+            173.4
+          ],
+          "score": 0.9721
         }
       ],
       "crop": "complete",
-      "crop_note": "残差主干、跳跃连接及边缘的 F(x)、identity 和底部标签均保留。"
+      "crop_note": "残差主干、跳跃连接及边缘的 F(x)、identity 和底部标签均保留。",
+      "baseline_rank": 31
     },
     {
       "id": "F04",
@@ -307,7 +310,7 @@
           384.85,
           126.55
         ],
-        "score": 0.8878
+        "score": 1.2478
       },
       "top_three": [
         {
@@ -321,7 +324,7 @@
             384.85,
             126.55
           ],
-          "score": 0.8878
+          "score": 1.2478
         },
         {
           "arxiv_id": "2005.12872",
@@ -334,7 +337,7 @@
             384.85,
             103.82
           ],
-          "score": 0.7483
+          "score": 1.1083
         },
         {
           "arxiv_id": "2005.12872",
@@ -347,11 +350,12 @@
             371.49,
             187.72
           ],
-          "score": 0.6392
+          "score": 0.9992
         }
       ],
       "crop": "complete",
-      "crop_note": "保留骨干网络、编码器、解码器、预测头和右侧示例。"
+      "crop_note": "保留骨干网络、编码器、解码器、预测头和右侧示例。",
+      "baseline_rank": 1
     },
     {
       "id": "F05",
@@ -372,7 +376,7 @@
           529.32,
           223.31
         ],
-        "score": 0.8931
+        "score": 1.2531
       },
       "top_three": [
         {
@@ -386,7 +390,7 @@
             529.32,
             223.31
           ],
-          "score": 0.8931
+          "score": 1.2531
         },
         {
           "arxiv_id": "2406.09246",
@@ -399,7 +403,7 @@
             508.54,
             419.48
           ],
-          "score": 0.8776
+          "score": 1.2376
         },
         {
           "arxiv_id": "2406.09246",
@@ -412,11 +416,12 @@
             590.05,
             176.68
           ],
-          "score": 0.6761
+          "score": 1.0361
         }
       ],
       "crop": "complete",
-      "crop_note": "保留输入图像和指令、视觉投影器、语言主干、动作输出及机器人图像。"
+      "crop_note": "保留输入图像和指令、视觉投影器、语言主干、动作输出及机器人图像。",
+      "baseline_rank": 1
     },
     {
       "id": "F06",
@@ -437,7 +442,7 @@
           482.31,
           249.11
         ],
-        "score": 0.9042
+        "score": 1.2642
       },
       "top_three": [
         {
@@ -451,20 +456,7 @@
             482.31,
             249.11
           ],
-          "score": 0.9042
-        },
-        {
-          "arxiv_id": "2010.11929",
-          "page": 7,
-          "label": "figure 5",
-          "caption": "Figure 5: Performance versus pre-training compute for different architectures: Vision Transformers, ResNets, and hybrids. Vision Transformers generally outperform ResNets with the same compu- tational budget. Hybrids improve upon pure Transformers for smaller model sizes, but the gap vanishes for larger models.",
-          "box": [
-            130.78,
-            304.39,
-            488.27,
-            455.85
-          ],
-          "score": 0.6317
+          "score": 1.2642
         },
         {
           "arxiv_id": "1706.03762",
@@ -477,11 +469,25 @@
             509.74,
             389.67
           ],
-          "score": 0.6076
+          "score": 0.9676
+        },
+        {
+          "arxiv_id": "1706.03762",
+          "page": 10,
+          "label": "table 4",
+          "caption": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)",
+          "box": [
+            144.05,
+            92.07,
+            467.95,
+            242.06
+          ],
+          "score": 0.9206
         }
       ],
       "crop": "complete",
-      "crop_note": "表头及全部模型行、BLEU 与训练成本列齐全。"
+      "crop_note": "表头及全部模型行、BLEU 与训练成本列齐全。",
+      "baseline_rank": 1
     },
     {
       "id": "F07",
@@ -502,7 +508,7 @@
           526.54,
           159.03
         ],
-        "score": 0.7811
+        "score": 1.1411
       },
       "top_three": [
         {
@@ -516,20 +522,7 @@
             526.54,
             159.03
           ],
-          "score": 0.7811
-        },
-        {
-          "arxiv_id": "1908.10084",
-          "page": 5,
-          "label": "table 2",
-          "caption": "Table 2: Evaluation on the STS benchmark test set. BERT systems were trained with 10 random seeds and 4 epochs. SBERT was ﬁne-tuned on the STSb dataset, SBERT-NLI was pretrained on the NLI datasets, then ﬁne-tuned on the STSb dataset.",
-          "box": [
-            93.08,
-            84.19,
-            269.19,
-            317.95
-          ],
-          "score": 0.6899
+          "score": 1.1411
         },
         {
           "arxiv_id": "1810.04805",
@@ -542,11 +535,25 @@
             281.9,
             436.89
           ],
-          "score": 0.6246
+          "score": 0.9846
+        },
+        {
+          "arxiv_id": "1810.04805",
+          "page": 8,
+          "label": "table 5",
+          "caption": "Table 5: Ablation over the pre-training tasks using the BERTBASE architecture. “No NSP” is trained without the next sentence prediction task. “LTR & No NSP” is trained as a left-to-right LM without the next sentence prediction, like OpenAI GPT. “+ BiLSTM” adds a ran- domly initialized BiLSTM on top of the “LTR + No NSP” model during ﬁne-tuning.",
+          "box": [
+            71.0,
+            57.74,
+            293.12,
+            149.77
+          ],
+          "score": 0.9312
         }
       ],
       "crop": "complete",
-      "crop_note": "保留 GLUE 各任务列、对比系统和两组 BERT 结果。"
+      "crop_note": "保留 GLUE 各任务列、对比系统和两组 BERT 结果。",
+      "baseline_rank": 1
     },
     {
       "id": "F08",
@@ -555,7 +562,7 @@
       "page": 5,
       "label": "table 1",
       "query": "DDPM 原论文的 CIFAR-10 生成结果表，包含 bits/dim 和 FID。",
-      "rank": 2,
+      "rank": 1,
       "target": {
         "arxiv_id": "2006.11239",
         "page": 5,
@@ -567,22 +574,9 @@
           345.08,
           266.28
         ],
-        "score": 0.7429
+        "score": 1.1029
       },
       "top_three": [
-        {
-          "arxiv_id": "2010.02502",
-          "page": 7,
-          "label": "table 1",
-          "caption": "Table 1: CIFAR10 and CelebA image generation measured in FID. η = 1.0 and ˆσ are cases of DDPM (although Ho et al. (2020) only considered T = 1000 steps, and S < T can be seen as simulating DDPMs trained with S steps), and η = 0.0 indicates DDIM.",
-          "box": [
-            109.32,
-            119.57,
-            502.7,
-            216.38
-          ],
-          "score": 0.7557
-        },
         {
           "arxiv_id": "2006.11239",
           "page": 5,
@@ -594,24 +588,38 @@
             345.08,
             266.28
           ],
-          "score": 0.7429
+          "score": 1.1029
         },
         {
-          "arxiv_id": "2010.02502",
-          "page": 19,
-          "label": "figure 7",
-          "caption": "Figure 7: CIFAR10 samples from 1000 step DDPM, 1000 step DDIM and 100 step DDIM.",
+          "arxiv_id": "2006.11239",
+          "page": 13,
+          "label": "table 4",
+          "caption": "Table 4: Unconditional CIFAR10 test set rate-distortion values (accompanies Fig. 5)",
           "box": [
-            142.6,
-            76.86,
-            469.41,
-            289.24
+            135.76,
+            336.4,
+            476.24,
+            473.88
           ],
-          "score": 0.7148
+          "score": 0.9238
+        },
+        {
+          "arxiv_id": "2006.11239",
+          "page": 5,
+          "label": "table 2",
+          "caption": "Table 2: Unconditional CIFAR10 reverse process parameterization and training objec- tive ablation. Blank entries were unstable to train and generated poor samples with out-of- range scores.",
+          "box": [
+            342.11,
+            140.94,
+            505.38,
+            246.99
+          ],
+          "score": 0.8308
         }
       ],
       "crop": "complete",
-      "crop_note": "保留表头、有条件与无条件两组完整结果，右缘有少许邻列笔画。"
+      "crop_note": "保留表头、有条件与无条件两组完整结果，右缘有少许邻列笔画。",
+      "baseline_rank": 2
     },
     {
       "id": "F09",
@@ -620,7 +628,7 @@
       "page": 6,
       "label": "table 1",
       "query": "PPO 论文比较连续控制环境中不同算法平均成绩的表。",
-      "rank": 20,
+      "rank": 6,
       "target": {
         "arxiv_id": "1707.06347",
         "page": 6,
@@ -632,35 +640,9 @@
           422.39,
           547.48
         ],
-        "score": 0.5469
+        "score": 0.9069
       },
       "top_three": [
-        {
-          "arxiv_id": "2501.12948",
-          "page": 16,
-          "label": "figure 4",
-          "caption": "Figure 4 | Performance of PPO and GRPO on the MATH task.",
-          "box": [
-            65.87,
-            80.03,
-            529.33,
-            381.86
-          ],
-          "score": 0.7626
-        },
-        {
-          "arxiv_id": "1707.06347",
-          "page": 4,
-          "label": "figure 2",
-          "caption": "Figure 2: Surrogate objectives, as we interpolate between the initial policy parameter θold, and the updated policy parameter, which we compute after one iteration of PPO. The updated policy has a KL divergence of about 0.02 from the initial policy, and this is the point at which LCLIP is maximal. This plot corresponds to the ﬁrst policy update on the Hopper-v1 problem, using hyperparameters provided in Section 6.1.",
-          "box": [
-            110.47,
-            100.65,
-            484.81,
-            245.9
-          ],
-          "score": 0.712
-        },
         {
           "arxiv_id": "1707.06347",
           "page": 10,
@@ -672,11 +654,38 @@
             397.33,
             619.66
           ],
-          "score": 0.7092
+          "score": 1.0692
+        },
+        {
+          "arxiv_id": "1707.06347",
+          "page": 10,
+          "label": "table 3",
+          "caption": "Table 3: PPO hyperparameters used for the Mujoco 1 million timestep benchmark.",
+          "box": [
+            214.91,
+            136.57,
+            380.37,
+            237.41
+          ],
+          "score": 1.0597
+        },
+        {
+          "arxiv_id": "1707.06347",
+          "page": 10,
+          "label": "table 4",
+          "caption": "Table 4: PPO hyperparameters used for the Roboschool experiments. Adam stepsize was adjusted based on the target value of the KL divergence.",
+          "box": [
+            135.32,
+            283.24,
+            459.96,
+            409.92
+          ],
+          "score": 1.0343
         }
       ],
       "crop": "complete",
-      "crop_note": "保留算法与平均归一化得分列、表头与全部结果行。"
+      "crop_note": "保留算法与平均归一化得分列、表头与全部结果行。",
+      "baseline_rank": 20
     },
     {
       "id": "F10",
@@ -685,7 +694,7 @@
       "page": 7,
       "label": "table 1",
       "query": "SAM 数据集里比较各地区和收入组代表性的表。",
-      "rank": 89,
+      "rank": 9,
       "target": {
         "arxiv_id": "2304.02643",
         "page": 7,
@@ -697,51 +706,52 @@
           550.12,
           436.73
         ],
-        "score": 0.5169
+        "score": 0.8769
       },
       "top_three": [
         {
-          "arxiv_id": "2511.16719",
-          "page": 49,
-          "label": "table 37",
-          "caption": "Table 37 SAM 3 Roboflow100-VL results by dataset type.",
+          "arxiv_id": "2304.02643",
+          "page": 8,
+          "label": "table 2",
+          "caption": "Table 2: SAM’s performance segmenting people across per- ceived gender presentation, age group, and skin tone. 95% conﬁdence intervals are shown. Within each grouping, all conﬁdence intervals overlap except older vs. middle.",
           "box": [
-            164.64,
-            145.73,
-            444.53,
-            174.53
+            45.11,
+            236.5,
+            291.37,
+            627.17
           ],
-          "score": 0.7848
+          "score": 1.0667
         },
         {
-          "arxiv_id": "2511.16719",
-          "page": 65,
-          "label": "table 43",
-          "caption": "Table 43 Video PCS results comparing SAM 3 and SAM 3 Multiplex on SA-Co/VEval and public benchmarks. †: We additionally report SAM 3.1 Multiplex for reference, using the newly trained detector from the SAM 3.1 release.",
+          "arxiv_id": "2304.02643",
+          "page": 11,
+          "label": "table 5",
+          "caption": "Table 5: Instance segmentation results. SAM is prompted with ViTDet boxes to do zero-shot segmentation. The fully- supervised ViTDet outperforms SAM, but the gap shrinks on the higher-quality LVIS masks. Interestingly, SAM out- performs ViTDet according to human ratings (see Fig. 11).",
           "box": [
-            65.49,
-            270.82,
-            546.11,
-            339.78
+            45.11,
+            192.71,
+            288.99,
+            280.95
           ],
-          "score": 0.7512
+          "score": 1.0269
         },
         {
-          "arxiv_id": "2511.16719",
-          "page": 5,
-          "label": "figure 5",
-          "caption": "Figure 5 Overview of the final SAM 3 data engine. See §E.1 for details of collected data.",
+          "arxiv_id": "2304.02643",
+          "page": 19,
+          "label": "table 6",
+          "caption": "Table 6: SAM’s performance segmenting clothing across perceived gender presentation and age group. The intervals for perceived gender are disjoint, with mIoU for masculine being higher. Conﬁdence intervals for age group overlap.",
           "box": [
-            66.37,
-            59.28,
-            479.12,
-            190.45
+            45.11,
+            199.78,
+            291.37,
+            339.38
           ],
-          "score": 0.7399
+          "score": 1.0192
         }
       ],
       "crop": "complete",
-      "crop_note": "地域分组和收入分组的表头、行及数值列齐全。"
+      "crop_note": "地域分组和收入分组的表头、行及数值列齐全。",
+      "baseline_rank": 89
     },
     {
       "id": "F11",
@@ -750,7 +760,7 @@
       "page": 7,
       "label": "figure 4",
       "query": "CLIP 用提示模板和提示集成提高零样本分类表现的对比图。",
-      "rank": 26,
+      "rank": 16,
       "target": {
         "arxiv_id": "2103.00020",
         "page": 7,
@@ -762,7 +772,7 @@
           546.45,
           300.69
         ],
-        "score": 0.6167
+        "score": 0.9767
       },
       "top_three": [
         {
@@ -776,7 +786,7 @@
             546.44,
             334.71
           ],
-          "score": 0.8051
+          "score": 1.1651
         },
         {
           "arxiv_id": "2103.00020",
@@ -789,24 +799,25 @@
             530.5,
             668.17
           ],
-          "score": 0.7996
+          "score": 1.1596
         },
         {
           "arxiv_id": "2103.00020",
-          "page": 43,
-          "label": "table 11",
-          "caption": "Table 11. Zero-shot performance of CLIP models over 27 datasets.",
+          "page": 14,
+          "label": "figure 12",
+          "caption": "Figure 12. CLIP’s features are more robust to task shift when compared to models pre-trained on ImageNet. For both dataset",
           "box": [
-            62.39,
-            144.05,
-            532.74,
-            235.9
+            50.44,
+            62.06,
+            546.45,
+            383.43
           ],
-          "score": 0.7929
+          "score": 1.1261
         }
       ],
       "crop": "complete",
-      "crop_note": "保留两条曲线、轴标签、图例及增益注释。"
+      "crop_note": "保留两条曲线、轴标签、图例及增益注释。",
+      "baseline_rank": 26
     },
     {
       "id": "F12",
@@ -815,7 +826,7 @@
       "page": 5,
       "label": "figure 4",
       "query": "BLIP 用绿字和红字区分过滤器保留和丢弃的图片描述示例图。",
-      "rank": 14,
+      "rank": 3,
       "target": {
         "arxiv_id": "2201.12086",
         "page": 5,
@@ -827,34 +838,21 @@
           546.85,
           314.93
         ],
-        "score": 0.5428
+        "score": 0.9028
       },
       "top_three": [
         {
-          "arxiv_id": "2301.12597",
-          "page": 5,
-          "label": "figure 4",
-          "caption": "Figure 4. Selected examples of instructed zero-shot image-to-text generation using a BLIP-2 model w/ ViT-g and FlanT5XXL, where it",
+          "arxiv_id": "2201.12086",
+          "page": 2,
+          "label": "figure 2",
+          "caption": "Figure 2. Pre-training model architecture and objectives of BLIP (same parameters have the same color). We propose multimodal mixture",
           "box": [
-            78.44,
-            64.31,
-            492.83,
-            660.01
+            54.13,
+            184.52,
+            155.63,
+            261.68
           ],
-          "score": 0.738
-        },
-        {
-          "arxiv_id": "2301.12597",
-          "page": 12,
-          "label": "table 9",
-          "caption": "Table 9. Hyperparameters for fine-tuning BLIP-2 on COCO image-text retrieval.",
-          "box": [
-            172.23,
-            382.36,
-            424.65,
-            503.29
-          ],
-          "score": 0.7362
+          "score": 1.0203
         },
         {
           "arxiv_id": "2201.12086",
@@ -867,11 +865,25 @@
             288.34,
             453.95
           ],
-          "score": 0.723
+          "score": 0.963
+        },
+        {
+          "arxiv_id": "2201.12086",
+          "page": 5,
+          "label": "figure 4",
+          "caption": "Figure 4. Examples of the web text Tw and the synthetic text Ts. Green texts are accepted by the ﬁlter, whereas red texts are rejected.",
+          "box": [
+            50.44,
+            234.6,
+            546.85,
+            314.93
+          ],
+          "score": 0.9028
         }
       ],
       "crop": "complete",
-      "crop_note": "三张样例和红绿两色描述均保留。"
+      "crop_note": "三张样例和红绿两色描述均保留。",
+      "baseline_rank": 14
     },
     {
       "id": "F13",
@@ -892,7 +904,7 @@
           507.53,
           697.89
         ],
-        "score": 0.8903
+        "score": 1.2503
       },
       "top_three": [
         {
@@ -906,7 +918,7 @@
             507.53,
             697.89
           ],
-          "score": 0.8903
+          "score": 1.2503
         },
         {
           "arxiv_id": "2204.14198",
@@ -919,24 +931,25 @@
             509.3,
             385.72
           ],
-          "score": 0.6128
+          "score": 0.9728
         },
         {
           "arxiv_id": "2204.14198",
-          "page": 7,
-          "label": "table 1",
-          "caption": "Table 1: Comparison to the state of the art. A single Flamingo model reaches the state of the art on a wide array of image (I) and video (V) understanding tasks with few-shot learning, signiﬁcantly outperforming previous best zero- and few-shot methods with as few as four examples. More importantly, using only 32 examples and without adapting any model weights, Flamingo outperforms the current best methods – ﬁne-tuned on thousands of annotated examples – on seven tasks. Best few-shot numbers are in bold, best numbers overall are underlined.",
+          "page": 39,
+          "label": "figure 10",
+          "caption": "Figure 10: Selected single image samples. Gray boxes are user input and the pink boxes are Flamingo output.",
           "box": [
-            107.0,
-            66.72,
-            503.6,
-            219.34
+            121.04,
+            499.71,
+            490.96,
+            710.9
           ],
-          "score": 0.6083
+          "score": 0.9654
         }
       ],
       "crop": "complete",
-      "crop_note": "保留上方输入与输出示例和下方多图对话示例。"
+      "crop_note": "保留上方输入与输出示例和下方多图对话示例。",
+      "baseline_rank": 1
     },
     {
       "id": "F14",
@@ -945,7 +958,7 @@
       "page": 7,
       "label": "figure 4",
       "query": "ViT 在预训练数据量变化时，ImageNet 少样本线性评估效果的曲线图。",
-      "rank": 2,
+      "rank": 1,
       "target": {
         "arxiv_id": "2010.11929",
         "page": 7,
@@ -957,22 +970,9 @@
           498.8,
           217.68
         ],
-        "score": 0.9173
+        "score": 1.2773
       },
       "top_three": [
-        {
-          "arxiv_id": "2111.06377",
-          "page": 7,
-          "label": "table 3",
-          "caption": "Table 3. Comparisons with previous results on ImageNet- 1K. The pre-training data is the ImageNet-1K training set (ex- cept the tokenizer in BEiT was pre-trained on 250M DALLE data [50]). All self-supervised methods are evaluated by end-to-end ﬁne-tuning. The ViT models are B/16, L/16, H/14 [16]. The best for each column is underlined. All results are on an image size of 224, except for ViT-H with an extra result on 448. Here our MAE reconstructs normalized pixels and is pre-trained for 1600 epochs.",
-          "box": [
-            65.46,
-            230.22,
-            282.58,
-            338.14
-          ],
-          "score": 1.0418
-        },
         {
           "arxiv_id": "2010.11929",
           "page": 7,
@@ -984,7 +984,7 @@
             498.8,
             217.68
           ],
-          "score": 0.9173
+          "score": 1.2773
         },
         {
           "arxiv_id": "2010.11929",
@@ -997,11 +997,25 @@
             299.12,
             217.68
           ],
-          "score": 0.856
+          "score": 1.216
+        },
+        {
+          "arxiv_id": "2111.06377",
+          "page": 7,
+          "label": "table 3",
+          "caption": "Table 3. Comparisons with previous results on ImageNet- 1K. The pre-training data is the ImageNet-1K training set (ex- cept the tokenizer in BEiT was pre-trained on 250M DALLE data [50]). All self-supervised methods are evaluated by end-to-end ﬁne-tuning. The ViT models are B/16, L/16, H/14 [16]. The best for each column is underlined. All results are on an image size of 224, except for ViT-H with an extra result on 448. Here our MAE reconstructs normalized pixels and is pre-trained for 1600 epochs.",
+          "box": [
+            65.46,
+            230.22,
+            282.58,
+            338.14
+          ],
+          "score": 1.0418
         }
       ],
       "crop": "complete",
-      "crop_note": "目标曲线、图例和坐标轴完整，正确区分同页相邻的 Figure 3。"
+      "crop_note": "目标曲线、图例和坐标轴完整，正确区分同页相邻的 Figure 3。",
+      "baseline_rank": 2
     },
     {
       "id": "F15",
@@ -1022,7 +1036,7 @@
           575.35,
           240.05
         ],
-        "score": 0.8481
+        "score": 1.2081
       },
       "top_three": [
         {
@@ -1036,7 +1050,7 @@
             575.35,
             240.05
           ],
-          "score": 0.8481
+          "score": 1.2081
         },
         {
           "arxiv_id": "2406.09246",
@@ -1049,24 +1063,399 @@
             505.02,
             243.25
           ],
-          "score": 0.8384
+          "score": 1.0784
         },
         {
           "arxiv_id": "2406.09246",
-          "page": 26,
-          "label": "table 4",
-          "caption": "Table 4: Detailed BridgeData V2 WidowX evaluation results. We report performance on the full evaluation suite of 17 tasks (discussed in Section 5.1), including visual/motion/physical/semantic generalization tasks and language grounding tasks. Note that partial success (score of 0.5) is possible for some tasks; see Appendix B.1.1 for details. We find that OpenVLA performs best in most tasks and achieves highest performance overall, followed by RT-2-X. On the other hand, RT-1-X and Octo struggle in the evaluations, only getting 0–2 successes in several tasks. See Fig. 7 for illustrations of all tasks.",
+          "page": 1,
+          "label": "figure 1",
+          "caption": "Figure 1: We present OpenVLA, a 7B-parameter open-source vision-language-action model (VLA), trained on 970k robot episodes from the Open X-Embodiment dataset [1]. OpenVLA sets a new state of the art for generalist robot manipulation policies. It supports controlling multiple robots out of the box and can be quickly adapted to new robot domains via parameter-efficient fine-tuning. The OpenVLA checkpoints and PyTorch training pipeline are fully open-source and models can be downloaded and fine-tuned from HuggingFace.",
           "box": [
-            107.0,
-            228.15,
-            505.01,
-            386.24
+            88.89,
+            199.98,
+            508.54,
+            419.48
           ],
-          "score": 0.764
+          "score": 1.0563
         }
       ],
       "crop": "complete",
-      "crop_note": "保留各分组对比柱状图、图例和底部机器人任务照片。"
+      "crop_note": "保留各分组对比柱状图、图例和底部机器人任务照片。",
+      "baseline_rank": 1
     }
-  ]
+  ],
+  "ranking_comparison": {
+    "baseline": {
+      "queries": 15,
+      "extracted": 15,
+      "hit_at_1": 7,
+      "hit_at_3": 9,
+      "crops": {
+        "complete": 15
+      }
+    },
+    "revised": {
+      "queries": 15,
+      "extracted": 15,
+      "hit_at_1": 10,
+      "hit_at_3": 11,
+      "crops": {
+        "complete": 15
+      }
+    }
+  },
+  "unnamed_queries": {
+    "comparison": {
+      "baseline": {
+        "queries": 5,
+        "extracted": 5,
+        "hit_at_1": 4,
+        "hit_at_3": 4,
+        "crops": {
+          "complete": 5
+        }
+      },
+      "revised": {
+        "queries": 5,
+        "extracted": 5,
+        "hit_at_1": 4,
+        "hit_at_3": 4,
+        "crops": {
+          "complete": 5
+        }
+      }
+    },
+    "queries": [
+      {
+        "id": "F02",
+        "kind": "architecture",
+        "arxiv_id": "2010.11929",
+        "page": 3,
+        "label": "figure 1",
+        "query": "找一张把图像分块、线性映射、加位置编码后送进分类网络的流程图。",
+        "rank": 1,
+        "target": {
+          "arxiv_id": "2010.11929",
+          "page": 3,
+          "label": "figure 1",
+          "caption": "Figure 1: Model overview. We split an image into ﬁxed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder. In order to perform classiﬁcation, we use the standard approach of adding an extra learnable “classiﬁcation token” to the sequence. The illustration of the Transformer encoder was inspired by Vaswani et al. (2017).",
+          "box": [
+            136.66,
+            76.23,
+            475.5,
+            252.97
+          ],
+          "score": 0.5881
+        },
+        "top_three": [
+          {
+            "arxiv_id": "2010.11929",
+            "page": 3,
+            "label": "figure 1",
+            "caption": "Figure 1: Model overview. We split an image into ﬁxed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder. In order to perform classiﬁcation, we use the standard approach of adding an extra learnable “classiﬁcation token” to the sequence. The illustration of the Transformer encoder was inspired by Vaswani et al. (2017).",
+            "box": [
+              136.66,
+              76.23,
+              475.5,
+              252.97
+            ],
+            "score": 0.5881
+          },
+          {
+            "arxiv_id": "2103.00020",
+            "page": 2,
+            "label": "figure 1",
+            "caption": "Figure 1. Summary of our approach. While standard image models jointly train an image feature extractor and a linear classiﬁer to predict",
+            "box": [
+              51.79,
+              64.06,
+              545.75,
+              243.25
+            ],
+            "score": 0.5632
+          },
+          {
+            "arxiv_id": "2204.14198",
+            "page": 26,
+            "label": "figure 9",
+            "caption": "Figure 9: Training datasets. Mixture of training datasets of different formats. 𝑁corresponds to the number of visual inputs for a single example. For paired image (or video) and text datasets, 𝑁= 1. 𝑇is the number of video frames (𝑇= 1 for images). 𝐻, 𝑊, and 𝐶are height, width and color channels.",
+            "box": [
+              103.0,
+              8.81,
+              511.21,
+              157.94
+            ],
+            "score": 0.5626
+          }
+        ],
+        "crop": "complete",
+        "crop_note": "保留图像 patch 输入、ViT 流程与右侧编码器细节。",
+        "baseline_rank": 1
+      },
+      {
+        "id": "F05",
+        "kind": "architecture",
+        "arxiv_id": "2406.09246",
+        "page": 4,
+        "label": "figure 2",
+        "query": "找将摄像头观测和语言任务指令转换成七维机械臂控制量的架构图。",
+        "rank": 1,
+        "target": {
+          "arxiv_id": "2406.09246",
+          "page": 4,
+          "label": "figure 2",
+          "caption": "Figure 2: OpenVLA model architecture. Given an image observation and a language instruction, the model predicts 7-dimensional robot control actions. The architecture consists of three key components: (1) a vision encoder that concatenates Dino V2 [25] and SigLIP [79] features, (2) a projector that maps visual features to the language embedding space, and (3) the LLM backbone, a Llama 2 7B-parameter large language model [10].",
+          "box": [
+            101.8,
+            68.47,
+            529.32,
+            223.31
+          ],
+          "score": 0.5924
+        },
+        "top_three": [
+          {
+            "arxiv_id": "2406.09246",
+            "page": 4,
+            "label": "figure 2",
+            "caption": "Figure 2: OpenVLA model architecture. Given an image observation and a language instruction, the model predicts 7-dimensional robot control actions. The architecture consists of three key components: (1) a vision encoder that concatenates Dino V2 [25] and SigLIP [79] features, (2) a projector that maps visual features to the language embedding space, and (3) the LLM backbone, a Llama 2 7B-parameter large language model [10].",
+            "box": [
+              101.8,
+              68.47,
+              529.32,
+              223.31
+            ],
+            "score": 0.5924
+          },
+          {
+            "arxiv_id": "2410.24164",
+            "page": 1,
+            "label": "figure 1",
+            "caption": "Fig. 1: Our generalist robot policy uses a pre-trained vision-language model (VLM) backbone, as well as a diverse cross- embodiment dataset with a variety of dexterous manipulation tasks. The model is adapted to robot control by adding a separate action expert that produces continuous actions via flow matching, enabling precise and fluent manipulation skills. The model can then be used directly to perform tasks based on a prompt, or fine-tuned on high-quality data to enable complex multi-stage tasks, such as folding multiple articles of laundry or assembling a box.",
+            "box": [
+              43.96,
+              212.7,
+              568.04,
+              511.87
+            ],
+            "score": 0.5571
+          },
+          {
+            "arxiv_id": "2503.20314",
+            "page": 40,
+            "label": "figure 28",
+            "caption": "Figure 28: Framework of video generation guided by camera motion.",
+            "box": [
+              122.8,
+              76.86,
+              489.2,
+              411.55
+            ],
+            "score": 0.5549
+          }
+        ],
+        "crop": "complete",
+        "crop_note": "保留输入图像和指令、视觉投影器、语言主干、动作输出及机器人图像。",
+        "baseline_rank": 1
+      },
+      {
+        "id": "F06",
+        "kind": "results_table",
+        "arxiv_id": "1706.03762",
+        "page": 8,
+        "label": "table 2",
+        "query": "找比较英德、英法机器翻译的 BLEU 分数和训练计算量的结果表。",
+        "rank": 1,
+        "target": {
+          "arxiv_id": "1706.03762",
+          "page": 8,
+          "label": "table 2",
+          "caption": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+          "box": [
+            129.69,
+            92.07,
+            482.31,
+            249.11
+          ],
+          "score": 0.7987
+        },
+        "top_three": [
+          {
+            "arxiv_id": "1706.03762",
+            "page": 8,
+            "label": "table 2",
+            "caption": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+            "box": [
+              129.69,
+              92.07,
+              482.31,
+              249.11
+            ],
+            "score": 0.7987
+          },
+          {
+            "arxiv_id": "2407.21783",
+            "page": 67,
+            "label": "table 32",
+            "caption": "Table 32 BLEU score of our speech interface for Llama 3 on speech translation tasks. We report the performance of Whisper and SeamlessM4T for reference.",
+            "box": [
+              105.89,
+              167.13,
+              502.8,
+              224.3
+            ],
+            "score": 0.7467
+          },
+          {
+            "arxiv_id": "2005.14165",
+            "page": 15,
+            "label": "table 3.4",
+            "caption": "Table 3.4: Few-shot GPT-3 outperforms previous unsupervised NMT work by 5 BLEU when translating into English reﬂecting its strength as an English LM. We report BLEU scores on the WMT’14 Fr↔En, WMT’16 De↔En, and WMT’16 Ro↔En datasets as measured by multi-bleu.perl with XLM’s tokeniza- tion in order to compare most closely with prior unsupervised NMT work. SacreBLEUf [Pos18] results re- ported in Appendix H. Underline indicates an unsupervised or few-shot SOTA, bold indicates supervised SOTA with relative conﬁdence. a[EOAG18] b[DHKH14] c[WXH+18] d[oR16] e[LGG+20] f [SacreBLEU signature: BLEU+case.mixed+numrefs.1+smooth.exp+tok.intl+version.1.2.20]",
+            "box": [
+              128.19,
+              109.17,
+              483.81,
+              229.1
+            ],
+            "score": 0.6347
+          }
+        ],
+        "crop": "complete",
+        "crop_note": "表头及全部模型行、BLEU 与训练成本列齐全。",
+        "baseline_rank": 1
+      },
+      {
+        "id": "F09",
+        "kind": "results_table",
+        "arxiv_id": "1707.06347",
+        "page": 6,
+        "label": "table 1",
+        "query": "找连续控制中比较裁剪和自适应惩罚等训练办法的平均归一化得分表。",
+        "rank": 7,
+        "target": {
+          "arxiv_id": "1707.06347",
+          "page": 6,
+          "label": "table 1",
+          "caption": "Table 1: Results from continuous control benchmark. Average normalized scores (over 21 runs of the algorithm, on 7 environments) for each algorithm / hyperparameter setting . β was initialized at 1.",
+          "box": [
+            172.89,
+            370.44,
+            422.39,
+            547.48
+          ],
+          "score": 0.5516
+        },
+        "top_three": [
+          {
+            "arxiv_id": "2407.21783",
+            "page": 34,
+            "label": "table 15",
+            "caption": "Table 15 Percentage of evaluation sets considered to be con- taminated because similar data exists in the training corpus, and the estimated performance gain that may result from that contamination. See the text for details.",
+            "box": [
+              308.15,
+              165.77,
+              538.99,
+              447.76
+            ],
+            "score": 0.581
+          },
+          {
+            "arxiv_id": "1801.01290",
+            "page": 6,
+            "label": "figure 1",
+            "caption": "Figure 1. Training curves on continuous control benchmarks. Soft actor-critic (yellow) performs consistently across all tasks and",
+            "box": [
+              58.74,
+              179.09,
+              543.8,
+              329.8
+            ],
+            "score": 0.5792
+          },
+          {
+            "arxiv_id": "2605.30280",
+            "page": 25,
+            "label": "table 11",
+            "caption": "Table 11: Cumulative effect of post-training stages. Each row adds one stage on top of the previous checkpoint. RL rollouts are collected only in SimplerEnv. All numbers are success rates (%) except the DOMINO Manipulation Score (MS).",
+            "box": [
+              69.87,
+              370.83,
+              525.41,
+              442.14
+            ],
+            "score": 0.5686
+          }
+        ],
+        "crop": "complete",
+        "crop_note": "保留算法与平均归一化得分列、表头与全部结果行。",
+        "baseline_rank": 7
+      },
+      {
+        "id": "F12",
+        "kind": "caption",
+        "arxiv_id": "2201.12086",
+        "page": 5,
+        "label": "figure 4",
+        "query": "找用红字和绿字标出生成描述是否被过滤器接纳的示例图。",
+        "rank": 1,
+        "target": {
+          "arxiv_id": "2201.12086",
+          "page": 5,
+          "label": "figure 4",
+          "caption": "Figure 4. Examples of the web text Tw and the synthetic text Ts. Green texts are accepted by the ﬁlter, whereas red texts are rejected.",
+          "box": [
+            50.44,
+            234.6,
+            546.85,
+            314.93
+          ],
+          "score": 0.5699
+        },
+        "top_three": [
+          {
+            "arxiv_id": "2201.12086",
+            "page": 5,
+            "label": "figure 4",
+            "caption": "Figure 4. Examples of the web text Tw and the synthetic text Ts. Green texts are accepted by the ﬁlter, whereas red texts are rejected.",
+            "box": [
+              50.44,
+              234.6,
+              546.85,
+              314.93
+            ],
+            "score": 0.5699
+          },
+          {
+            "arxiv_id": "2201.12086",
+            "page": 12,
+            "label": "figure 6",
+            "caption": "Figure 6. Examples of the web text Tw and the synthetic text Ts. Green texts are accepted by the ﬁlter, whereas red texts are rejected.",
+            "box": [
+              50.44,
+              561.35,
+              546.49,
+              707.14
+            ],
+            "score": 0.5568
+          },
+          {
+            "arxiv_id": "2005.12872",
+            "page": 13,
+            "label": "figure 6",
+            "caption": "Fig. 6: Visualizing decoder attention for every predicted object (images from COCO val set). Predictions are made with DETR-DC5 model. Attention scores are coded with diﬀerent colors for diﬀerent objects. Decoder typically attends to object extremities, such as legs and heads. Best viewed in color.",
+            "box": [
+              42.36,
+              29.02,
+              371.49,
+              187.72
+            ],
+            "score": 0.5021
+          }
+        ],
+        "crop": "complete",
+        "crop_note": "三张样例和红绿两色描述均保留。",
+        "baseline_rank": 1
+      }
+    ]
+  }
 }

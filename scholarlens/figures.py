@@ -8,6 +8,7 @@ import pymupdf
 from PIL import Image
 
 from . import images, search
+from .figure_ranking import ranking_bonus
 from .papers import load_model, paper_files
 from .storage import INDEX_DIR, library_guard, load_index, save_index
 
@@ -205,7 +206,7 @@ def build_figure_index(files, index):
     print(f"已索引 {len(records)} 个图表")
 
 
-def find_figures(query, top_k, *, index=INDEX):
+def find_figures(query, top_k, *, index=INDEX, rerank=True):
     if not query.strip() or top_k < 1:
         raise ValueError("请输入查询内容，且 --top-k 必须为正整数")
     if not index.exists():
@@ -220,6 +221,8 @@ def find_figures(query, top_k, *, index=INDEX):
     if keywords:
         scores += 0.2 * np.array([sum(word in row[2].lower() for word in keywords)
                                   for row in records]) / len(keywords)
+    if rerank:
+        scores += ranking_bonus(query, records)
     for i in np.argsort(-scores)[:top_k]:
         yield int(i), records[i], float(scores[i])
 

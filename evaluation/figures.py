@@ -32,10 +32,10 @@ def describe(record, score):
             "score": round(score, 4)}
 
 
-def evaluate(row, count, reviews):
+def evaluate(row, count, reviews, *, rerank=True):
     page = int(row["page"])
     ranked = [describe(record, score) for _, record, score in
-              figures.find_figures(row["query"], count, index=INDEX)]
+              figures.find_figures(row["query"], count, index=INDEX, rerank=rerank)]
     match = next(((rank, hit) for rank, hit in enumerate(ranked, 1)
                   if (hit["arxiv_id"], hit["page"], hit["label"]) ==
                   (row["arxiv_id"], page, row["label"])), None)
@@ -57,6 +57,14 @@ def metrics(rows):
             "hit_at_1": sum(rank == 1 for rank in ranks),
             "hit_at_3": sum(rank <= 3 for rank in ranks),
             "crops": dict(Counter(row["crop"] for row in rows))}
+
+
+def compare_ranking(rows, count, reviews):
+    baseline = [evaluate(row, count, reviews, rerank=False) for row in rows]
+    revised = [evaluate(row, count, reviews) for row in rows]
+    for before, after in zip(baseline, revised, strict=True):
+        after["baseline_rank"] = before["rank"]
+    return revised, {"baseline": metrics(baseline), "revised": metrics(revised)}
 
 
 def save_audit(rows):
@@ -101,19 +109,27 @@ def main():
         raise ValueError("图表评测索引包含其他论文，请使用 --rebuild")
     review_path = ROOT / "figure_crop_review.json"
     reviews = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
-    rows = [evaluate(row, len(records), reviews) for row in cases("figures.tsv")]
+    queries = cases("figures.tsv")
+    rows, comparison = compare_ranking(queries, len(records), reviews)
+    labeled = {row["id"]: row for row in queries}
+    unnamed_queries = [{**labeled[row["id"]], "query": row["query"]}
+                       for row in cases("figures_unnamed.tsv")]
+    unnamed, unnamed_comparison = compare_ranking(unnamed_queries, len(records), reviews)
 
     breakdown = {kind: metrics([row for row in rows if row["kind"] == kind])
                  for kind in dict.fromkeys(row["kind"] for row in rows)}
     report = {"source_papers": len(papers), "papers_with_regions": len(counts),
               "regions": len(records), "regions_per_paper": {path.stem: counts[path.stem] for path in papers},
-              "metrics": metrics(rows), "by_kind": breakdown, "queries": rows}
+              "metrics": metrics(rows), "by_kind": breakdown, "queries": rows,
+              "ranking_comparison": comparison,
+              "unnamed_queries": {"comparison": unnamed_comparison, "queries": unnamed}}
     (ROOT / "figure_results.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.audit:
         save_audit(rows)
     print(f"图表索引：扫描 {len(papers)} 篇，{len(counts)} 篇提取到区域，共 {len(records)} 条")
     print("评测结果", report["metrics"])
+    print("未指定论文名", unnamed_comparison)
 
 
 if __name__ == "__main__":

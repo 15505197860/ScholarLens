@@ -4,7 +4,7 @@
 
 ## 项目要求与进度
 
-课程原文见 [Experiment2.md](Experiment2.md)。模型、打分规则、索引格式和验证记录见[实现说明](docs/implementation.md)。
+课程原文见 [Experiment2.md](Experiment2.md)。各阶段的问题、改动和实测结果见[优化记录](docs/optimization.md)，技术细节见[实现说明](docs/implementation.md)。
 
 | 课程要求 | 进度 |
 | --- | --- |
@@ -87,7 +87,7 @@ python main.py search_figure "GLUE 测试集结果表格"
 
 图表单独建库，网页「论文图表」可预览裁剪区域并跳转到来源页。当前通过图注和表注定位，复杂排版可能漏检或裁剪不完整。
 
-50 篇课程论文共提取 1,175 个候选区域。15 道图表查询中，首位命中 7 道，前三命中且裁剪完整有 9 道。提取覆盖与裁剪检查见[论文图表检索评测](evaluation/README.md#论文图表检索评测)。下载课程数据后，可用 `python main.py index_figures data/evaluation/papers` 重建全库。
+50 篇课程论文共提取 1,175 个候选区域。15 道图表查询中，首位命中 10 道，前三命中且裁剪完整有 11 道。见[论文图表检索评测](evaluation/README.md#论文图表检索评测)。下载课程数据后，可用 `python main.py index_figures data/evaluation/papers` 重建全库。
 
 ## 分类归档
 
